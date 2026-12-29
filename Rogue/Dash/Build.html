@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>질주 도적 – 시즌 16</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap">
+<style>
+:root{--gold:#d8b878;--txt:#e0ddd5;--dim:#a39c8d;--line:#3a332a;--fr:url(https://d4guides.gg/assets/img/ui/explorer/4181610945.webp);--se:"Noto Serif KR","Malgun Gothic",serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:#080707 url(https://d4guides.gg/assets/img/ui/explorer/bg-1447773.webp) center/cover fixed;color:var(--txt);font:15px/1.5 "Malgun Gothic","Noto Sans KR",sans-serif;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid #ffd98a;outline-offset:2px}
+header{display:flex;align-items:stretch;gap:20px;padding:0 20px;background:linear-gradient(#1b1714,#0c0a09);border-bottom:1px solid #4a3a26;flex:none}
+h1{font:700 19px/1.2 var(--se);color:#f0dcb4;margin:0;align-self:center;white-space:nowrap}h1 small{display:block;font:12px/1.5 "Malgun Gothic",sans-serif;color:var(--dim)}
+nav{display:flex;flex:1;justify-content:center}
+nav button{padding:17px 26px;font:700 17px/1.2 var(--se);color:var(--dim);border-bottom:3px solid transparent}
+nav button:hover{color:#fff}nav button[aria-selected=true]{color:#fff;border-color:#c0121c;background:linear-gradient(transparent,#5c0c0c88)}
+.var{align-self:center;display:flex;border:1px solid #5b4a30}.var button{padding:7px 14px;color:var(--dim)}.var button[aria-pressed=true]{background:#6e1010;color:#fff;font-weight:700}
+#warn{display:none;background:#5a1510;padding:8px 20px}
+main{flex:1;min-height:0}
+section{height:100%;display:grid;grid-template-columns:minmax(0,1fr) 370px}
+.map{position:relative;overflow:hidden;touch-action:none;cursor:grab;user-select:none;background:#08070766}
+.map.drag{cursor:grabbing}.in{position:absolute;left:0;top:0;transform-origin:0 0}.in.an{transition:transform .4s ease}
+@media(prefers-reduced-motion:reduce){.in.an{transition:none}.x{}}
+.zoom{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;border:9px solid transparent;border-image:var(--fr) 28 fill/10px;z-index:9;cursor:default;white-space:nowrap}
+.zoom button{min-width:44px;height:40px;font-size:22px;font-weight:700;color:var(--gold)}.zoom button:hover{color:#fff}.zoom .all{font-size:15px;padding:0 12px;border-left:1px solid var(--line)}
+.zoom input{width:150px;accent-color:#c0121c}
+.hint{position:absolute;left:14px;top:12px;color:#cfc6b2;font-size:13px;background:#000a;padding:4px 10px;pointer-events:none;z-index:8}
+aside{overflow:auto;padding:16px;background:#0d0b0aee;border-left:1px solid #4a3a26}
+.box{border:9px solid transparent;border-image:var(--fr) 28 fill/10px;padding:12px;margin-bottom:14px;box-shadow:inset 0 0 0 400px #0b0908a6}
+h2{font:700 15px/1.4 var(--se);color:var(--gold);margin:4px 0 8px}
+h3{font:700 21px/1.3 var(--se);color:#fff;margin:0}
+.dim{color:var(--dim);font-size:13px}.gold{color:#ffd15c;font-weight:700}
+.go{display:block;width:100%;padding:12px;margin-top:12px;background:linear-gradient(#93201a,#5c0c0c);border:1px solid #c9553f;font-weight:700;font-size:16px;color:#fff}.go:hover{filter:brightness(1.2)}
+.row2{display:flex;justify-content:space-between;margin-top:8px}.row2 button{color:var(--dim);padding:6px 4px;text-decoration:underline;text-underline-offset:3px}.row2 button:hover{color:#fff}
+.big{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center}.big img{width:72px;height:72px;border:1px solid #7a6233}
+.rank{font:700 24px/1.2 Georgia,serif;color:#ffd15c}
+.up{display:grid;grid-template-columns:46px 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--line);align-items:start}.up img{width:44px;height:44px}.up.U img{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}.up.T img{border-radius:50%}.up b{color:#fff;font-size:16px}.up div div{color:#c9c2b2;font-size:14px}
+.li{display:grid;grid-template-columns:28px 34px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;padding:8px 6px;border-bottom:1px solid #26211b}
+.li:hover{background:#ffffff0d}.li.cur{background:#5c0c0c88}.li img{width:34px;height:34px;object-fit:contain}.li .n{width:26px;height:26px;border-radius:50%;border:1px solid #7a6233;display:grid;place-items:center;font-weight:700;font-size:13px}.li.ok .n{background:#1f7a35;border-color:#5fd37c;color:#fff}.li b{font-weight:600}.li .p{color:#ffd15c;font-weight:700}
+.bar{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;text-align:center;font-size:12px;color:var(--dim)}.bar img{width:100%;border:1px solid #7a6233;display:block}
+.prog{height:8px;background:#000;border:1px solid var(--line);margin:8px 0}.prog i{display:block;height:100%;background:#b01212}
+.todo{list-style:none;margin:10px 0 0;padding:0}.todo li{padding:7px 0 7px 26px;position:relative;border-top:1px solid var(--line)}.todo li::before{content:"";position:absolute;left:6px;top:14px;width:8px;height:8px;background:var(--gold);transform:rotate(45deg)}.todo b{color:#ffd15c}
+/* 기술 */
+.bg{position:absolute;width:5120px;height:5120px;left:-1631px;top:-126px;max-width:none}.in svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.nd{position:absolute;transform:translate(-50%,-50%);background:center/100% 100% no-repeat;display:grid;place-items:center}.nd img{display:block;pointer-events:none}
+.nd.U .ic{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}.nd.T .ic{border-radius:50%}.nd:not(.on){filter:brightness(.55) saturate(.6)}.nd.on{z-index:2}.nd.on.U,.nd.on.T{filter:drop-shadow(0 0 6px #ff3a2e) brightness(1.15)}.nd .ov{position:absolute;width:105%;height:105%}
+.lb{position:absolute;z-index:3;transform:translate(-50%,0);white-space:nowrap;text-align:center;font-weight:700;color:#fff;font-size:15px;line-height:1.25;text-shadow:0 0 3px #000,0 0 5px #000,0 1px 3px #000;pointer-events:none}.lb em{display:block;font-style:normal;color:#ffd15c;font-size:19px}
+.no{position:absolute;z-index:4;width:34px;height:34px;border-radius:50%;background:#b01212;border:2px solid #ffd98a;color:#fff;font-weight:800;font-size:20px;display:grid;place-items:center;pointer-events:none;transform:translate(-50%,-50%) scale(var(--k,1))}.no.ok{background:#1f7a35}
+.far .lb{display:none}
+/* 정복자 */
+.bd{position:absolute;width:756px;height:756px;background:#0b0908 url(https://d4guides.gg/assets/img/ui/explorer/693427980.webp) center/100% 100%;outline:2px solid #4a3522}
+.blab{position:absolute;left:14px;top:12px;font:700 20px/1.3 var(--se);color:#ffdc96;text-shadow:0 0 4px #000,0 0 8px #000;pointer-events:none;z-index:8;transform-origin:0 0;transform:scale(var(--k,1));white-space:nowrap}
+.pn{position:absolute;width:36px;height:36px;padding:0}.pn>*{position:absolute;pointer-events:none}.pn:not(.on) .sy{opacity:.4}.pn .cn{z-index:2}
+.q{z-index:3;right:-2px;bottom:-3px;font:700 9px/11px Arial;color:#fff;background:#000d;padding:0 2px;border-radius:2px}.far .q{display:none}.far .blab{background:#000b;padding:0 6px;left:4px;top:4px}
+.pn.ok .q{background:#1f8a3a}.pn.ok .q::before{content:"✓"}
+.pn.cur{z-index:5}.pn.cur::after{content:"";position:absolute;inset:2px;border-radius:50%;box-shadow:0 0 0 2px #ffd15c;z-index:2;pointer-events:none}.nonum .q{display:none}.pn.goal{z-index:6}.pn.goal::after{content:"";position:absolute;border-radius:50%;inset:-3px;box-shadow:0 0 0 3px #ffd15c,0 0 10px 3px #ffae0088}.pn.sel{z-index:7}.pn.sel::before{content:"";position:absolute;inset:-3px;border-radius:50%;box-shadow:0 0 0 3px #fff}
+.far .pn.on{filter:brightness(1.7)}
+/* 장비 */
+.scroll{overflow:auto;padding:22px;background:#08070799 url(https://d4guides.gg/assets/img/classes/bg-rogue.webp) center/auto 100% no-repeat}
+.doll{display:grid;grid-template-columns:1fr minmax(0,150px) 1fr;grid-auto-rows:minmax(118px,1fr);gap:10px;max-width:980px;min-height:100%;margin:auto}
+.sl{display:flex;gap:14px;align-items:center;text-align:left;padding:5px;background:linear-gradient(90deg,#080707e6,#080707b0 75%,transparent)}.sl.R{flex-direction:row-reverse;text-align:right;background:linear-gradient(270deg,#080707e6,#080707b0 75%,transparent)}
+.sl:hover,.sl.cur{box-shadow:0 0 0 2px #ffd15c}.sl b{display:block;font:700 17px/1.3 var(--se);color:#ff9a3c}.my b,.my h3{color:#cfaaf5!important}.un b,.un h3{color:#dcb780!important}.sl .st{color:#ffd15c;font-size:14px;font-weight:700}
+.ico{position:relative;width:72px;height:108px;flex:none}.ico .f{position:absolute;inset:-3px;width:78px;height:114px}.ico .i{position:absolute;inset:4px;width:64px;height:100px;object-fit:contain}.tint{position:absolute;inset:4px;background:linear-gradient(170deg,#7d3a0c,#241006)}.my .tint{background:linear-gradient(170deg,#4b2b7a,#141238)}.un .tint{background:linear-gradient(170deg,#7d5a28,#2a1e0d)}
+.so{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.so img{width:30px;height:30px}
+.alt{padding-bottom:6px}.ao{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center;width:100%;text-align:left;padding:7px 6px;border-top:1px solid var(--line)}.ao .ico{width:48px;height:72px}.ao .ico .f{width:54px;height:78px}.ao .ico .i{width:40px;height:64px}.ao .so{display:none}.ao b{display:block;color:#ff9a3c;font:700 16px/1.3 var(--se)}.ao i{font-style:normal;font-size:13px;color:#ffd15c}.ao:hover{background:#ffffff0d}.ao.cur{box-shadow:inset 0 0 0 2px #ffd15c;background:#ffd15c14}.sl em{font-style:normal;color:#8fc7ff}.warn2{color:#ffb27a}.new{color:#8fc7ff}
+.it{border-top:3px solid #ff8a1c}.it.my{border-top-color:#a26be0}.it h3{color:#ff9a3c}.it ul{list-style:none;padding:0;margin:12px 0 0}.it li{padding:6px 0 6px 28px;position:relative;border-top:1px solid var(--line);font-size:16px}.it li::before{content:attr(data-i);position:absolute;left:4px}.g{color:#ffd15c;font-weight:700}.t{color:#8fc7ff}.h{color:#4be07c}.a{color:#ffa04d}.sock{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.sock img{width:34px;height:34px}
+/* 영물 */
+.tal{position:relative;width:min(100%,calc((100vh - 130px)*1.105));aspect-ratio:1.105;margin:auto;background:url(https://d4guides.gg/assets/img/general/talisman_background.webp) center/100% 100%}.tal>span{position:absolute;transform:translate(-50%,-50%)}.tal img{display:block;width:100%}.tal .c{position:absolute;left:14%;top:14%;width:72%}.tal .no{left:12%;top:12%}
+.gr{color:#4be07c;font-weight:700}.pu{color:#cfaaf5;font-weight:700}.ti{display:grid;grid-template-columns:28px 44px 1fr;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}.ti img{width:42px}.ti .n{color:#ffd15c;font-weight:700;text-align:center}
+.merc{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;font-size:12.5px;text-align:center}.merc img{width:58px;height:58px;object-fit:cover;border:1px solid #7a6233;display:block;margin:0 auto 4px}
+footer{color:#8f8879;font-size:12px;line-height:1.6;margin-top:16px}footer a{color:var(--gold)}
+#tip{position:fixed;z-index:50;width:max-content;max-width:330px;border:9px solid transparent;border-image:var(--fr) 28 fill/10px;padding:8px 14px 12px;pointer-events:none;display:none;text-align:center;box-shadow:inset 0 0 0 400px #0b0908a6}#tip b{display:block;font:700 18px/1.4 var(--se);color:#fff}#tip i{font-style:normal;font-size:13px;color:var(--dim)}#tip.R i{color:#ffe14d}#tip.L i{color:#ff9a3c}#tip.M i{color:#7fb0ff}
+@media(max-width:1100px){header{flex-wrap:wrap;gap:0 14px;padding:8px 14px 0}h1{flex:1}nav{order:3;flex-basis:100%}nav button{flex:1;padding:11px 4px}section{grid-template-columns:minmax(0,1fr) 330px}}
+@media(max-width:1000px){.doll{grid-template-columns:1fr;grid-auto-rows:auto}.sl,.sl.R{grid-column:1!important;grid-row:auto!important;flex-direction:row;text-align:left}}
+@media(max-width:760px){html,body{height:auto}body{display:block}main{height:auto}section{display:block;height:auto}.map{height:62vh}aside{border:0;border-top:1px solid #4a3a26}.zoom input{width:80px}h1{font-size:16px}nav button{font-size:15px}h1{flex-basis:100%;margin-bottom:6px}.var{flex:1}.var button{flex:1;white-space:nowrap;padding-left:4px;padding-right:4px}.scroll{padding:10px;background-size:cover}.doll{grid-template-columns:1fr;grid-auto-rows:auto}.sl,.sl.R{grid-column:1!important;grid-row:auto!important;flex-direction:row;text-align:left}.hint{font-size:12px}}
+.far .nf{display:none}.sl.off{border:1px dashed #5b4a30;opacity:.75}.sl.off:hover{box-shadow:none}.sl.off b{color:var(--dim)}
+@media(min-width:1101px){.hint{top:auto;bottom:18px}}
+</style></head><body>
+<header><h1>질주 도적<small>독 폭발 · 가장 빠른 이동 · 시즌 16</small></h1>
+<nav role="tablist"><button role="tab" data-t="skill">기술</button><button role="tab" data-t="para">정복자</button><button role="tab" data-t="gear">장비</button><button role="tab" data-t="tal">영물 · 용병</button></nav>
+<div class="var" role="group" aria-label="빌드 단계"><button data-v="mid">중반</button><button data-v="end">엔드게임</button></div></header>
+<div id="warn">게임 아이콘을 불러오지 못했습니다. 인터넷 연결을 확인하세요.</div>
+<main>
+<section id="skill"><div class="map" id="sm" tabindex="0" aria-label="기술 트리 지도"><div class="in" id="si"></div></div><aside id="sp"></aside></section>
+<section id="para" hidden><div class="map" id="pm" tabindex="0" aria-label="정복자 보드 지도"><div class="in" id="pi"></div></div><aside id="pp"></aside></section>
+<section id="gear" hidden><div class="scroll"><div class="doll" id="doll"></div></div><aside id="gp"></aside></section>
+<section id="tal" hidden><div class="scroll" style="background-image:none"><div class="tal" id="talimg"></div></div><aside id="tp"></aside></section>
+</main><div id="tip" role="tooltip"></div>
+<script>
+const R='https://d4guides.gg/assets/img/',X=R+'ui/explorer/',$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const LAY={"31":["..........G........../.........NNN........./.........N.N........./........MM.MM......../.......NMR.RMN......./......NNMM.MMNN....../.....NNNNNKNNNNN...../......NNNNNNNNN....../.......NNNNNNN......./........NN.NN......../........MN.NM......../.......MRM.MRM......./........M...M......../........NNNNN......../.........NSN........./...................../...................../...................../...................../...................../.....................","..........A........../.........BBC........./.........D.E........./........FG.HI......../.......EFJ.JID......./......BCGG.HHEC....../.....CCCBD~EECBB...../......BCECCDCBB....../.......CECEBCD......./........CB.CC......../........KC.EK......../.......LMK.KJG......./........L...G......../........EBCCC......../.........CNB........./...................../...................../...................../...................../...................../....................."],"39":[".....N....G........../....NNNNNNNN........./...NNNM...NN........./..N.NNMRM.NN........./.NNN.NNMM..N........./NNNNNKNNNNNNN......../.NMMNN.NNN..M......../.N.RMNN.NN.RM......../.N.MMNNN.N.MMMNNNNNN./.N...NNNNNNN..NNN.NN./GNNN.N...N.NN...M.NNG/.NNNNN.RMNN.N..RM.NN./.....NMMM.NNNNMMMNNN./........M...N..N...../........NN..M.NNN..../........NN.RMNN.NN.../........NNMMM.NNNN.../........N...N..NNL.../........NNNNN......../........NNNNN......../..........G..........",".....C....A........../....ECBCCBBC........./...BDCF...CE........./..C.EBUVF.CD........./.CCB.CEUU..B........./CCBCE~BCCBCCE......../.DIGDC.CBD..U......../.B.JGBB.EC.VW......../.C.IGCEC.C.UUWCCBCEE./.E...EBCEBBC..CCE.BC./ADBC.C...C.EE...L.CCA/.BCCEB.SKCB.C..MP.BC./.....CKPK.EECDPLLBEE./........P...C..C...../........BC..K.BBD..../........CC.SPBC.EB.../........EDPKP.CBBC.../........E...C..CEX.../........BCCBE......../........CCBDE......../..........A.........."],"36":["..........G........../.........NNNNN......./.........NN.NNN....../.........NN.NNN.NL.../.........NN.NNMMNN.../........NNN..NMRM..../.......RMNN.NNN.MNN../.....NMMM.N.NNN.NNNN./....NNNM..NNNNN.NNNN./....NNNN..MMN......N./GNNNNNN..MRMNNNNNNNNG/.NNNN...NNM...NNNNNN./...NNNNNNN...MMN...../..NNNNNNN..NMMR....../.MMNN.NNN.NNNM......./NMR.NK.NN.NNNN......./.NMMNNNNNNNNN......../..NNM.NNNNN........../...NMRMN.NN........../....NMM..NN........../.....N....G..........","..........A........../.........BBCEE......./.........DC.ECB....../.........CC.CBB.Ez.../.........CE.CDPLBC.../........CBB..ELSP..../.......MLDC.ECB.PCC../.....BLLL.C.CBB.EBBC./....BCEL..EBCDC.BCEE./....EEBC..0GE......C./ADBCDCC..G10ECBBDCCCA/.BCCE...CC0...BCEBBC./...BBCECED...sKC...../..BCEEBCC..CKKu....../.FUCD.CEB.CBEs......./EUV.E~.CC.BDEB......./.CFUBCECEDEEC......../..BCG.BCEBC........../...CIJGE.CC........../....EGI..CB........../.....C....A.........."],"37":["..........G........../......NNNNNNNNN....../.....MMNNN.NNNMM...../.....RM.......MR...../....NMMN.....NMMN..../...NNNNNNN.NNNNNNN.../...N...NNNLNNN...N.../...MMR...NNN...RMM.../..NNMMMNN...NNMMMNN../.NNN.NNNNNNNNNNN.NNN./GNNNNN.NNN.NNN.NNNNNG/...NNNNMMNNNMMNNNN.../....NNMR.NKN.RMNN..../......MMNNNNNMM....../.......NNN.NNN......./........NNNNN......../.........N.N........./.........NNN........./.........NNN........./.........NNN........./..........G..........","..........A........../......BCCBBCEEC....../.....2KCBD.EEC30...../.....uK.......31...../....B2KE.....D30B..../...CEEBCCB.CEECCEE.../...C...CBD4EEC...C.../...LKu...CCD...567.../..CBKLKCE...CD676CE../.EBC.EBCEBBCBECC.EBC./ADBCDC.EBC.EEC.BDCCCA/...CEBBFGCBD3IBCEB.../....BCGJ.D~E.83CB..../......FGEBCCC3I....../.......EBC.BED......./........CCBDE......../.........D.E........./.........BCC........./.........CCB........./.........CBD........./..........A.........."],"34":["..........G........../..........NNNNN....../..........N.NNMM...../..........N...MR...../..........NNNNMM...../..........N..NN....../....RMMNNNNNNNN....../....MMNNN.MMNNN....../..NNM.NN.NRMN.NN...../.NNNN..N.MMNNNNNNNNN./GN....LNN..NKNNNNN.NG/.NNNN..N.MMNNNNNNNNN./..NNM.NN.NRMN.NN...../....MMNNN.MMNNN....../....RMMNNNNNNNN....../..........N..NN....../..........NNNNMM...../..........N...MR...../..........N.NNMM...../..........NNNNN....../..........G..........","..........A........../..........BCEEC....../..........C.ECOP...../..........C...OQ...../..........EBCDOP...../..........B..EC....../....MKLCBDCEECB....../....LKBCE.FOCBB....../..CBL.EC.CQOC.CC...../.EBCE..C.FOCEECCBEBC./AD....REB..E~CBBDC.CA/.BCCE..C.IGDCBBCEBBC./..CBP.EC.DJGC.CC...../....PPBCE.IGCEC....../....SPPEBCCBEDB....../..........B..BC....../..........EECCTK...../..........C...TJ...../..........C.EDTK...../..........BDEBC....../..........A.........."],"32":["..........G....N...../..........NNNNMMN..../..........NNNNMRMN.../..........N..NNMN.N../..........NNNNNN.NMN./.......NNNNNNNNKNMRMN/......MNNNN.NN.NNNMM./.NNNMRM.....N.NNNNNN./.NNN.MMNNN.MMNNNN.NN./.NN...NNNNMRM..NN.NN./GN......N..M..NNNNNNG/.N....NNNN.NN.NN...../.NN...NN.NNNN.NN...../.NN..NN.NN.NN.NN...../.NN..NNNNN.NMMM....../.NN.NLNN....MR......./..NNNN.......M......./..MMN.......NN......./.MRMNNNNN..NNN......./..M..NNNNNNNNN......./..........G..........","..........A....C...../..........BCEEInE..../..........CEECnoIC.../..........C..BBnE.B../..........ECCDCC.CFE./.......CCBBCEEC~EpqpC/......PCBDC.EC.BDCpF./.BCCPSL.....C.BCEBBC./.CCB.LPCEC.prDCCB.EE./.EB...BCEBrqp..CE.BC./AD......B..p..BBDCCCA/.B....BCCC.DC.BC...../.CC...EC.DEEC.CC...../.EB..EB.EB.CC.CC...../.DB..CCEBC.BsKs....../.BC.EtBC....Ku......./..CBBC.......s......./..LPE.......CE......./.PMLDCCEB..BED......./..L..BBCCCBDEB......./..........A.........."],"38":["..........G........../.........NNN........./.........NNN........./.........NNN........./........NNNNM......../.......NNN.MM......../....MMMMNN.MR......../...NNMR.NNNM........./...NN.....N...RMM..../...NN.....N..MMMNNNN./GNNN.N..NNNNNN..NNNNG/.NNNNNN.NNN..NNNNNNN./..NNNNN.LNN..NNNN..../...NNNNN......MN...../.MM.NN.NNN...RM....../NMRNNKNNNNN..MM....../.NMM.NNNNN.NNNM....../..NNMN.NNNNNNN......./...NMRM.NNN........../....NMM..NN........../.....N....G..........","..........A........../.........BBC........./.........DCE........./.........CCD........./........ECEBL......../.......CCB.LL......../....KPKPBD.LM......../...CEPS.ECCL........./...BB.....E...SPP..../...CE.....B..PPPEEBC./ADBC.C..BCCEEC..DCCCA/.BCCEBC.CCB..BBCEBBC./..CBBCE.vDE..DCCB..../...CEEBC......wC...../.Iw.DC.EBC...xy....../EwJCE~BCCCB..ww....../.CIw.CECED.ECCy....../..BCHE.CEBCCCE......./...CFJH.BCC........../....EHF..CB........../.....C....A.........."],"33":["..........G........../..........NN........./........NNNNN.M....../........N.NNNMRM...../......MNN...NMM....../....MRMNN...NN......./....MM.NNNNNNN......./....NNN.N...N......../..NNNNNNNN.MMN......./..N...N.NL.MRMN....../GNNN..N...NNMNN.NNNNG/.NNN..N.MMNNNNNNNN.N./..NNNNNNMRMNKNNNN.NN./...MMNN.NMNNN.NNNNNN./..MRM....NNNNN.N.N.../...M.......NNNNNNM.../..........NNNN.NMM.../..........NN.NNMMR.../..........N.NN......./..........NNNN......./..........G..........","..........A........../..........BC........./........BDCEE.P....../........E.CDCZJZ...../......LEE...CZP....../....LMLCC...EE......./....LL.CBDCEEC......./....EBB.E...C......../..CBBCECEC.I9D......./..B...B.EÀ.9JIC....../ADBC..C...CE9CB.DCCCA/.BCC..B.FÁBDCBBCEB.C./..CBBCECÁJÁE~DCCB.EE./...PPEB.EFCCC.CCEEBC./..YJY....CCBED.B.C.../...P.......DEBCCEK.../..........EBCC.BKP.../..........CC.EBKPS.../..........C.ED......./..........BDEB......./..........A.........."],"40":["..........G........../.......NNNNNNN......./.......N..N..N......./.......NNN.NNN......./.......MMNNNMM......./......NRMNNNMRN....../.....NMMNNKNNMMN...../......NNNNNNNNN....../.NNNNNNNN...NNNNNNNN./.NN.MM.NN.N.NN.MM.NN./GNN.RM..NNNNN..MR.NNG/.NN.MMNNNNNNNNNMM.NN./.NNNNNNNN.N.NNNNNNNN./........N.L.N......../......MMN.N.NMM....../......MRNNNNNRM....../......MMNNNNNMM....../........N...N......../........NN.NN......../........NNNNN......../..........G..........","..........A........../.......CCBBCEE......./.......C..C..C......./.......CEC.DCB......./.......FHCEBTI......./......BJHBBCTJC....../.....CFHBD~EETIB...../......BCECCDCBB....../.CCBBCECE...BDCCBCEE./.EB.PY.CE.B.CE.ZZ.BC./ADB.JY..BCCEE..PJ.CCA/.BC.PYBCCCBDCBBZP.BC./.CCBBCEBE.E.CECCBCEE./........E.a.C......../......bKB.C.Ecc....../......bdCCBDEec....../......KbEDEECLL....../........E...C......../........BC.BE......../........CCBDE......../..........A.........."],"35":["..........G........../.........NNN........./.........NNN........./.........NNN........./.........N.N........./........NNNNN......../.......NNNNNNN......./......NMN.N.NMN....../.....NMRMNKNMRMN...../....NNMM.NNN.MMNN..../GNNNNNNNNNNNNNNNNNNNG/..NN.....NNN.....NN../..NNMNNNNN.NNNNNMNN../...MMNNNNNNNNNNNMM.../..MRM..NNNNNNN..MRM../......M.N.L.N.M....../.....MRMN...NMRM...../......MMN...NMM....../.......NNN.NNN......./.......NNNNNNN......./..........G..........","..........A........../.........BBC........./.........DCE........./.........CCD........./.........C.B........./........CBBCE......../.......CBDCEEC......./......BFE.C.CIB....../.....CfgfC~BhihC...../....EEFf.BBC.hICE..../ADBCDCCEBCCEECBBDCCCA/..CC.....CBD.....BB../..CBLCECED.ECDCCjCE../...KLEBCEBCCCECCjk.../..KML..EBCCBED..jgk../......l.C.m.E.L....../.....jglE...CLSP...../......jjE...CPP....../.......EBC.BED......./.......CCCBDEB......./..........A.........."]},RARE={"31:4,9":"기술력|피해 +10%, 민첩 +10","31:4,11":"무법자|정예에게 주는 피해 +15%, 민첩 +10","31:11,8":"탄력|모든 원소 저항 +3%, 최대 생명력 +4%","31:11,12":"대악마|피해 +10%, 최대 생명력 +4%","34:3,15":"치밀함|군중 제어된 적에게 주는 피해 +17.5%, 총 방어도 +2%","34:6,4":"반항|모든 원소 저항 +3%, 최대 생명력 +4%","34:8,10":"간악|군중 제어된 적에게 주는 피해 +17.5%, 민첩 +10","34:10,6":"비열한 습격|주는 피해가 50%[x] 증가합니다. 군중 제어 상태의 적에게는 두 배로 적용됩니다","34:12,10":"책략|피해 +10%, 민첩 +10","34:14,4":"보호|총 방어도 +3%, 최대 생명력 +4%","34:17,15":"선봉|건강한 적에게 주는 피해 +12.5%, 최대 생명력 +4%","39:3,7":"마무리 일격|핵심 기술 피해 +14%, 민첩 +10","39:7,3":"근본|피해 +10%, 민첩 +10","39:7,11":"압도|핵심 기술 피해 +14%, 기본 기술 공격 속도 +2.5%","39:11,7":"낙원|최대 생명력 +4%, 총 방어도 +3%","39:11,15":"거부|모든 원소 저항 +3%, 총 방어도 +2%","39:15,11":"학살자|총 방어도 +3%, 최대 생명력 +4%","39:17,17":"교활한 책략|연계 점수 보너스가 60%[x] 증가합니다","40:5,7":"거인 살해자|정예에게 주는 피해 +15%, 민첩 +10","40:5,13":"암살자|건강한 적에게 주는 피해 +12.5%, 민첩 +10","40:10,4":"순찰자|총 방어도 +3%, 멀리 있는 적에게 주는 피해 +20%","40:10,16":"싸움꾼|총 방어도 +3%, 가까운 적에게 주는 피해 +12%","40:13,10":"죽음의 무도|기동력 또는 기만 기술을 시전하면 10초 동안 피해가 60%[x] 증가합니다","40:15,7":"곡예가|이동기 재사용 대기시간 감소 +3%, 최대 생명력 +4%","40:15,13":"잠복자|기만 기술 재사용 대기시간 감소 +3%, 모든 원소 저항 +3%","35:8,7":"공학|덫 기술에 걸린 적에게 주는 피해 +10%, 민첩 +10","35:8,13":"덫|극대화 피해 +15%, 민첩 +10","35:14,3":"면역 부여|모든 원소 저항 +3%, 총 방어도 +2%","35:14,17":"스프링 장전|덫 기술 재사용 대기시간 감소 +3%, 덫이 0.5초 더 빨리 설치됨","35:15,10":"치명적인 매복|덫 기술의 영향을 받는 적에게 주는 극대화 피해 및 지속 피해가 60%[x] 증가합니다","35:16,6":"덫사냥꾼|덫 기술 피해 +20%, 극대화 확률 +1%","35:16,14":"교활함|총 방어도 +3%, 모든 원소 저항 +3%","32:2,15":"강력함|주입된 기술 피해 +20%, 민첩 +10","32:5,18":"혼합물|비물리 피해 +10%, 민첩 +10","32:7,5":"확산 탄력|총 방어도 +3%, 모든 원소 저항 +3%","32:9,11":"준비된 보급품|비물리 피해 +10%, 주입 기술 재사용 대기시간 감소 +3%","32:15,5":"소름돋는 전리품|모든 원소 저항을 25%[x] 획득합니다. 독, 암흑, 냉기 공격력이 60%[x] 증가합니다","32:15,13":"복원|최대 생명력 +4%, 받는 치유량 +6%","32:18,2":"주입자|모든 원소 저항 +3%, 총 방어도 +2%","38:6,12":"방어 태세|모든 원소 저항 +3%, 최대 생명력 +4%","38:7,6":"강인함|총 방어도 +3%, 최대 생명력 +4%","38:8,14":"난공불락|총 방어도 +3%, 취약 피해 +13%","38:12,8":"약점 노출|주는 취약 피해가 60%[x] 증가합니다. 취약한 적에게 처음 공격을 적중시키면, 해당 적의 공격력이 6초 동안 20%[x] 감소합니다","38:14,13":"착취|취약 피해 +13%, 행운의 적중 확률 +2.5%","38:15,2":"책략|피해 +10%, 민첩 +10","38:18,5":"비극|정예에게 주는 피해 +15%, 민첩 +10","36:3,17":"레이라나의 본능|핵심 기술로 주는 피해가 60%[x] 증가합니다. 내면의 시야 게이지가 꽉 차면 2초 동안 회피 확률이 100%[+] 증가합니다","36:5,15":"확산 탄력|총 방어도 +3%, 모든 원소 저항 +3%","36:6,7":"면역 부여|모든 원소 저항 +3%, 총 방어도 +2%","36:10,10":"날렵함|공격 속도 +1.3%, 피해 +10%","36:13,14":"복원|최대 생명력 +4%, 받는 치유량 +6%","36:15,2":"본질적|핵심 기술 피해 +14%, 민첩 +10","36:18,5":"징벌|피해 +10%, 민첩 +10","37:3,5":"만회|최대 생명력 +4%, 5초당 생명력 +215","37:3,15":"도태자|공격 속도 +1.3%, 비물리 피해 +10%","37:6,10":"목격자 제거|궁극기 기술이 궁극기 피해 증가량의 30%[x]만큼 추가 피해를 줍니다. 궁극기를 시전하면 10초 동안 다른 모든 기술에도 적용됩니다. 최대 60%[x]까지 증가합니다","37:7,5":"훈련|최대 생명력 +4%, 모든 원소 저항 +3%","37:7,15":"쾌속|방해 효과 감소 +12%, 회피 확률 +2%","37:12,7":"기술력|피해 +10%, 민첩 +10","37:12,13":"구원|궁극기 피해 +17.5%, 민첩 +10","33:3,14":"싸움꾼|총 방어도 +3%, 가까운 적에게 주는 피해 +12%","33:5,5":"가려진|모든 원소 저항 +3%, 최대 생명력 +4%","33:9,9":"영업 비밀|전투 중에 명사수, 암살, 기동력, 덫 기술로 피해를 받은 적이 받는 피해가 각각 20%[x] 증가합니다","33:9,12":"수술|암살 기술 피해 +10%, 민첩 +10","33:12,9":"집중|명사수 기술 피해 +10%, 민첩 +10","33:14,3":"순찰자|총 방어도 +3%, 멀리 있는 적에게 주는 피해 +20%","33:17,17":"낙원|최대 생명력 +4%, 총 방어도 +3%"},GLY={"341":["간악함","loh/1029482","범위 내의 모든 마법 노드에서 능력치 보너스가 증가합니다. 적이나 우두머리에게 군중 제어 효과를 가진 공격을 적중시키면, 20초 동안 해당 적에게 주는 피해가 3%[x]만큼, 최대 15%[x]까지 증가합니다 · 범위 내 민첩 40 필요"],"452":["다재다능","loh/1029476","범위 내의 모든 마법 노드에서 능력치 보너스가 증가합니다. 비기본 및 비핵심 기술이 주는 피해가 25%[x] 증가합니다 · 범위 내 민첩 40 필요"],"305":["매복","loh/1029495","범위 내에서 힘을 5 구매할 때마다 덫 기술의 영향을 받는 대상에게 주는 피해가 증가합니다. 덫 기술의 영향을 받는 적에게 주는 피해가 12%[x] 증가합니다 · 범위 내 힘 25 필요"],"405":["밤추적자","loh/1622957","범위 내에서 지능을 5 구매할 때마다 주는 암흑 피해가 증가합니다. 은폐 상태에 들어가면 재사용 대기 중인 암흑 주입의 재사용 대기시간이 4초 감소합니다 · 범위 내 지능 25 필요"],"309":["암살자","loh/2623581","범위 내에서 힘을 5 구매할 때마다 정예에게 주는 피해가 증가합니다. 암살 및 명사수 기술로 정예 적에게 주는 피해가 25%[x] 증가합니다 · 범위 내 힘 25 필요"],"316":["영리함","loh/1029487","범위 내에서 지능을 5 구매할 때마다 주는 비물리 피해가 증가합니다. 비물리 피해가 15초 동안 적이 자신에게 받는 모든 비물리 피해를 1%[x]만큼, 최대 15%[x]까지 증가시킵니다 · 범위 내 지능 25 필요"],"373":["유동","loh/1029481","범위 내의 모든 마법 노드에서 능력치 보너스가 증가합니다. 날쌘 몸놀림 기술 시전 시 6초 동안 주는 피해가 10%[x] 증가하며 기력 재생이 15%[x] 증가합니다 · 범위 내 민첩 40 필요"],"349":["일월식","loh/2620497","범위 내에서 지능을 5 구매할 때마다 환영 기술로 주는 피해가 증가합니다. 환영 기술 사용 후 3초 동안 시전 속도를 20%[x] 획득합니다 · 범위 내 지능 25 필요"],"327":["전투","loh/1029486","범위 내에서 지능을 5 구매할 때마다 극대화 피해가 증가합니다. 기술이 극대화로 적중하면 기력 소모량의 12%를 회복합니다 · 범위 내 지능 25 필요"],"392":["주입","loh/1029485","범위 내에서 지능을 5 구매할 때마다 주입된 기술로 주는 피해가 증가합니다. 주입 기술 시전 시 재사용 대기 중인 다른 무작위 주입 기술의 재사용 대기시간이 2초 감소합니다 · 범위 내 지능 25 필요"],"378":["척탄병","loh/1029480","범위 내에서 민첩을 5 구매할 때마다 수류탄 기술이 주는 피해가 증가합니다. 궁극기가 아닌 수류탄 기술의 반경이 25%[x], 피해가 12%[x] 증가합니다 · 범위 내 민첩 40 필요"],"442":["추적자","loh/1029496","범위 내에서 지능을 5 구매할 때마다 중독 상태의 대상에게 주는 피해가 증가합니다. 중독 피해 효과의 지속시간이 40%[x] 증가합니다 · 범위 내 지능 25 필요"],"331":["통제","loh/1029491","범위 내에서 지능을 5 구매할 때마다 군중 제어 효과의 영향을 받는 대상에게 주는 피해가 증가합니다. 감속 또는 오한 상태의 적에게 주는 피해가 10%[x] 증가하거나, 대신 기절 또는 빙결 상태의 적에게 주는 피해가 20%[x] 증가합니다 · 범위 내 지능 25 필요"],"311":["파멸","loh/1029497","범위 내에서 힘을 5 구매할 때마다 주는 독 피해가 증가합니다. 중독 피해 효과가 20% 확률로 지속시간에 걸쳐 2배의 피해를 줍니다 · 범위 내 힘 25 필요"],"367":["폭발성","loh/1622887","범위 내에서 민첩을 5 구매할 때마다 섬광 수류탄 피해가 증가합니다. 섬광 수류탄을 떨어뜨리면 2초 동안 피해 감소를 15%[x] 얻습니다 · 범위 내 민첩 40 필요"],"350":["효용성","loh/1029488","범위 내의 모든 희귀 노드에서 능력치 보너스가 증가합니다. 주입 기술의 효과가 20%[x] 증가합니다 · 범위 내 지능 25 필요"],"410":["긍지","loh/1029494","범위 내의 모든 희귀 노드에서 능력치 보너스가 증가합니다. 건강 또는 부상 상태의 적에게 주는 물리 피해가 35%[x] 증가합니다 · 범위 내 힘 25 필요"],"322":["부스러기","loh/1029479","범위 내에서 민첩을 5 구매할 때마다 주는 물리 피해가 증가합니다. 물리 피해가 15초 동안 해당 적에게 주는 피해를 1%[x]만큼, 최대 15%[x]까지 증가시킵니다 · 범위 내 민첩 40 필요"],"453":["일제 사격","loh/2620495","범위 내에서 민첩을 5 구매할 때마다 화살 폭풍이 주는 피해가 증가합니다. 화살 폭풍 생성 후 3초 동안 회피 확률을 20% 획득합니다 · 범위 내 민첩 40 필요"]},BN={"31":"시작","39":"교활한 책략","36":"레이라나의 본능","37":"목격자 제거","34":"비열한 습격","32":"소름돋는 전리품","38":"약점 노출","33":"영업 비밀","40":"죽음의 무도","35":"치명적인 매복"};
+const turn=(g,r)=>{for(;r>0;r-=90)g=g.map((_,y)=>g.map((_,x)=>g[20-x][y]));return g};
+const GT={top:[10,0,0,-1,'위쪽'],bottom:[10,20,0,1,'아래쪽'],left:[0,10,-1,0,'왼쪽'],right:[20,10,1,0,'오른쪽']},OPP={top:'bottom',bottom:'top',left:'right',right:'left'};
+const IMG=["3778111510","635104014","635087190","635108001","635092928","635092928","4073752204","4073752204","635104014","4073752204","1486963981","1720318871","1720318871","3426630437","2774853741","1812457486","2774853741","2768526566","1812457486","4073752204","767365689","767365689","3673379542","3598079969","4073752204","4073752204","2910835006","938068786","830206284","938068786","830206284","4270284995","4270284995","292346296","292346296","4270284995","4270284995","292346296","949336314","2983057353","2983057353","3304358293","3304358293","2983057353","2303449541","1005200791","1486963981","2003242861","3102409501","3102409501","4073752204","265938450","3673379542","3673379542","2303449541","3370118357","1153799753","4054520410","4054520410","1815897360","3370118357","4073752204","4067206813","4073752204"],A='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789ÀÁÂÃÄÅÆÇÈÉ',icon=c=>R+'paragon/loh/'+IMG[A.indexOf(c)]+'.webp',EF={"B":["힘 +5","힘 +5"],"C":["민첩 +5","민첩 +5"],"D":["의지력 +5","의지력 +5"],"E":["지능 +5","지능 +5"],"F":["지능 +7","지능 +7"],"G":["피해 +5%","피해 +5%"],"H":["정예에게 주는 피해 +7.5%","정예에게 주는 피해 +7.5%"],"I":["힘 +7","힘 +7"],"K":["최대 생명력 +2%","최대 생명력 +2%"],"L":["모든 원소 저항 +1.5%","모든 원소 저항 +1.5%"],"O":["군중 제어된 적에게 주는 피해 +8.8%","군중 제어된 적에게 주는 피해 +8.8%"],"P":["총 방어도 +1.5%","총 방어도 +1.5%"],"T":["건강한 적에게 주는 피해 +6.3%","건강한 적에게 주는 피해 +6.3%"],"U":["핵심 기술 피해 +7%","핵심 기술 피해 +7%"],"W":["기본 기술 공격 속도 +1.3%","기본 기술 공격 속도 +1.3%"],"Y":["멀리 있는 적에게 주는 피해 +10%","멀리 있는 적에게 주는 피해 +10%"],"Z":["가까운 적에게 주는 피해 +6%","가까운 적에게 주는 피해 +6%"],"b":["이동기 재사용 대기시간 감소 +1.5%","이동기 재사용 대기시간 감소 +1.5%"],"c":["기만 기술 재사용 대기시간 감소 +1.5%","기만 기술 재사용 대기시간 감소 +1.5%"],"f":["덫 기술에 걸린 적에게 주는 피해 +5%","덫 기술에 걸린 적에게 주는 피해 +5%"],"h":["극대화 피해 +7.5%","극대화 피해 +7.5%"],"j":["덫 기술 피해 +10%","덫 기술 피해 +10%"],"k":["덫 기술 재사용 대기시간 감소 +1.5%","덫 기술 재사용 대기시간 감소 +1.5%"],"l":["극대화 확률 +1%","극대화 확률 +1%"],"n":["주입된 기술 피해 +10%","주입된 기술 피해 +10%"],"p":["비물리 피해 +5%","비물리 피해 +5%"],"r":["주입 기술 재사용 대기시간 감소 +1.5%","주입 기술 재사용 대기시간 감소 +1.5%"],"s":["받는 치유량 +3%","받는 치유량 +3%"],"w":["취약 피해 +6.25%","취약 피해 +6.25%"],"y":["행운의 적중 확률 +1.3%","행운의 적중 확률 +1.3%"],"0":["공격 속도 +1.3%","공격 속도 +1.3%"],"2":["5초당 생명력 +105","5초당 생명력 +105"],"3":["궁극기 피해 +8.8%","궁극기 피해 +8.8%"],"6":["방해 효과 감소 +6%","방해 효과 감소 +6%"],"7":["회피 확률 +1%","회피 확률 +1%"],"9":["암살 기술 피해 +5%","암살 기술 피해 +5%"],"Á":["명사수 기술 피해 +5%","명사수 기술 피해 +5%"]};
+const BV={};
+const KEY="rogue-dash",VS={"mid":"중반","end":"엔드게임"},FOOTSRC="<a href=\"https://maxroll.gg/d4/build-guides/dash-rogue-guide\">Maxroll (2026-12-08 갱신)</a>",MECHT="전문화 (포인트 불필요)",MECH=[[9001,2548,366,"S","전투 준비","class-mechanics/rogue/preparation"]];
+const MV={"mid":[[9001,2548,366,"S","전투 준비","class-mechanics/rogue/preparation","전문화 칸에서 선택하세요. 기력을 75 소모하면 궁극기의 재사용 대기시간이 5초 감소합니다. 궁극기는 10초 동안 15%의 피해 감소를 부여합니다."]],"end":[[9001,2548,366,"S","전투 준비","class-mechanics/rogue/preparation","전문화 칸에서 선택하세요. 기력을 75 소모하면 궁극기의 재사용 대기시간이 5초 감소합니다. 궁극기는 10초 동안 15%의 피해 감소를 부여합니다."]]};
+const BDEF=[[31,0,452],[38,270,442,0,"bottom"],[40,180,311,1,"left"],[34,180,350,1,"right"],[32,90,316,3,"bottom"]];
+const ALLOC={"mid":["sg.2dc.1kw.5c0.5c0.5fk.5xc.35s.35s.35s.35s.3cw.3cw.64g.0.0.0.0.0.0.0","sg.sg.sg.sg.5j4.4qo.5io.2uw.2hag.191k.c9b.mw.80.co0.izk.jcs.9pc.65c.ts.v4.sg","0.0.0.0.7wg.clc.164g.m4g.35s.1iio.zxfk.csn4.meps.sg.jwg.p8g.5c.0.0.0.0","0.0.0.0.0.0.38w.5kg.5jk.4da.3b7.3a6.5n4.434.1kg.sg.sg.sg.sg.sg.sg","0.0.0.0.gutc.mdxc.bbpc.bbq8.bdgg.bbls.xpts.ao.5c.1s.2o.w.1k.c.e.4.0"],"end":["sg.2dc.1kw.5c0.5c0.5fk.63k.4g0.3uo.3cw.3cw.3uo.3cw.5j4.0.0.0.0.0.0.0","sg.sg.sg.sg.5j4.4qo.5io.2uw.2hag.191k.c9b.mw.9s.cog.j38.jr3.9rg.65s.vk.vk.sg","0.0.0.0.bcw.clc.1680.m68.38w.1ij4.zxg0.csnk.meps.sg.jwg.p8g.5c.0.0.0.0","0.0.pa8.pa8.11xc.cn4.m7k.5kg.5jk.4da.3b7.4gu.5n4.5o0.1kg.sg.1ds0.q2o.q2o.sg.sg","0.1ekg.23uo.23uo.hk3k.mdxc.bbr4.bbsg.bdgg.bbls.xreo.51c.3b4.37k.9k0.9i8.1k.c.e.4.0"]};
+let BOARDS,PXS,BD,OX,OY,MW,MH,TY,IC,RN,LINK,FREE;const ON={};
+function layout(v){BOARDS=BV[v]||BDEF;PXS=[];BD=BOARDS.map(([i,r,g,p,gt,gv],b)=>{const q=p==null?[0,0]:[PXS[p][0]+GT[gt][2],PXS[p][1]+GT[gt][3]],k=GLY[gv?.[v]||g];PXS.push(q);return{n:BN[i],g:k[0],gi:k[1],ge:k[2],r:r+'°',rot:p==null?'시작 보드':`${BN[BOARDS[p][0]]} 보드의 ${GT[gt][4]} 관문에 연결`,px:q[0],py:q[1]}});
+ OX=Math.min(...BD.map(b=>b.px));OY=Math.min(...BD.map(b=>b.py));MW=(Math.max(...BD.map(b=>b.px))-OX+1)*756;MH=(Math.max(...BD.map(b=>b.py))-OY+1)*756;
+ TY=BOARDS.map(b=>turn(LAY[b[0]][0].split('/').map(s=>[...s]),b[1]));IC=BOARDS.map(b=>turn(LAY[b[0]][1].split('/').map(s=>[...s]),b[1]));
+ ON[v]=ALLOC[v].map((s,b)=>turn(s.split('.').map(r=>[...Array(21)].map((_,x)=>parseInt(r,36)>>x&1)),BOARDS[b][1]));
+ ON[v].forEach((g,b)=>{const q=BOARDS[b];if(q[3]==null)g[14][10]=1;else{const[x,y]=GT[OPP[q[4]]];g[y][x]=1}});
+ RN={};BOARDS.forEach((q,b)=>turn([...Array(21)].map((_,y)=>[...Array(21)].map((_,x)=>RARE[q[0]+':'+y+','+x])),q[1]).forEach((r,y)=>r.forEach((t,x)=>{if(t)RN[b+':'+x+','+y]=t})));
+ LINK={};FREE=new Set;BOARDS.forEach((q,b)=>{if(q[3]==null)return;const f=q[3]+':'+GT[q[4]].slice(0,2),t=b+':'+GT[OPP[q[4]]].slice(0,2);LINK[f]=t;LINK[t]=f;FREE.add(t)})}
+const FR={n:['488009159',32.2],N:['3540327626',32.2],m:['1646049023',32.2],M:['1925354498',32.2],r:['3072053352',32.2],R:['65907627',32.2],L:['3173514108',39.7],l:['3173514108',39.7],g:['3269412742',38.9],G:['241918537',38.9],S:['4163972264',32.2],K:['3201617697',36],k:['3201617697',36]};
+const info=k=>{const[b,p]=k.split(':'),[x,y]=p.split(',').map(Number),c=TY[b][y][x].toUpperCase(),i=IC[b][y][x];
+ if(c==='K')return['문양 홈: '+BD[b].g,BD[b].ge,'문양'];if(c==='G')return['보드 연결 관문','모든 능력치 +5','관문'];if(c==='S')return['정복자 시작 노드','','시작'];
+ if(RN[k]){const r=RN[k].split('|');return[r[0],r[1],c==='L'?'전설 노드':'희귀 노드']}
+ if(c==='R')return['희귀 노드','이 빌드에서는 찍지 않음','희귀 노드'];
+ return[EF[i]?.[c==='M'?1:0]||'노드','',c==='M'?'마법 노드':'일반 노드']};
+const NODES=`7654,2752,929,S,심장추적자,2825736727,
+7655,2343,929,S,칼날 차원 이동,166406234,
+7656,2982,755,U,행렬,2825736727,a
+7662,2344,1078,S,원기의 일격,2590867783,
+7663,2060,822,U,수류탄 차원 이동,166406234,b
+7665,2100,1061,U,누적되는 일격,2590867783,a
+7673,2548,875,S,구멍 뚫기,3948011034,
+7675,2475,644,U,추진력,3948011034,c
+7692,2746,1079,S,강력한 화살,4249947077,
+7693,2982,1183,U,구름폭발,4249947077,c
+7703,2545,596,U,셋이 하나,4217864944,b
+7704,2982,1061,U,고정,4249947077,a
+7705,2055,1123,U,빠른 타격,2590867783,b
+7706,3027,822,U,아귀 화살,2825736727,b
+7707,2100,887,U,불가능한 탈출,3003875885,c
+7726,2100,1183,U,약화하는 타격,750137174,c
+7727,2100,755,U,움직임의 범위,166406234,a
+7728,2611,644,U,역병 격발,2780174111,a
+7729,2982,887,U,합류,2825736727,c
+7730,3027,1125,U,종결자,4249947077,b
+7749,2234,1233,T,치유,7099689,
+7750,2172,1233,T,취약,1711395052,
+7751,2206,1012,T,시전 속도,898961067,
+7752,2266,1012,T,기력,1587379851,
+7753,2233,926,T,결의,3169811489,
+7754,2175,926,T,제압,744033029,
+7755,2214,708,T,기력,1587379851,
+7756,2276,708,T,저항,1157853967,
+7757,2420,813,T,기력,1587379851,
+7758,2420,759,T,군중 제어,1214347041,
+7759,2671,715,T,제압,744033029,
+7760,2671,766,T,관통,3968716431,
+7761,2915,926,T,관통,3968716431,
+7762,2809,705,T,극대화 확률,3549828161,
+7763,2870,705,T,기력,1587379851,
+7764,2857,926,T,약화됨,1711395052,
+7765,2825,1012,T,취약,1711395052,
+7766,2886,1012,T,기력,1587379851,
+7767,2918,1233,T,포악함,3169811489,
+7768,2855,1233,T,제압,744033029,
+7653,2052,1609,S,연타,3328799720,
+7657,1819,1668,U,왕성함,3328799720,c
+7658,2757,1700,U,폭발성 사격,353880186,b
+7660,2482,1507,S,탄막,2489669816,
+7666,1819,1549,U,빙빙 도는 칼날,3328799720,a
+7667,2707,1342,U,다발 사격,2489669816,a
+7671,2268,1796,S,꿰뚫는 사격,3769175811,
+7681,2749,1398,U,퍼붓는 공격,2489669816,b
+7682,2074,1396,S,회전 칼날,983874568,
+7685,1846,1228,U,칼춤꾼,983874568,a
+7690,2307,2071,U,그림자 사격,3769175811,b
+7701,2482,1657,S,연발 사격,353880186,
+7708,2707,1754,U,목절단 화살통,353880186,c
+7709,1796,1291,U,손장난,983874568,b
+7712,2240,2033,U,노포,3769175811,c
+7721,2052,1796,S,칼날의 춤,2841920196,
+7722,1941,2033,U,칼날 부채,2841920196,a
+7723,2009,2071,U,별 파편,39097082,b
+7724,2707,1453,U,부단,2489669816,c
+7725,2707,1640,U,소동,353880186,a
+7731,1846,1351,U,뒤틀린 쌍둥이,983874568,c
+7732,1774,1609,U,수송,3328799720,b
+7733,2375,2033,U,속임수 사격,3769175811,a
+7734,2074,2033,U,수류탄 도약,2841920196,c
+7769,1967,1396,T,결의,3169811489,
+7770,1913,1395,T,군중 제어 또는 약화,1711395052,
+7771,1947,1193,T,기력 소모량 감소,1994634449,
+7772,2009,1193,T,공격력 증가 및 처형,1620674625,
+7773,2601,1291,T,기력 소모량 감소,1994634449,
+7774,2541,1291,T,취약 또는 약화,1711395052,
+7775,2643,1507,T,시전 속도,898961067,
+7776,2586,1507,T,제압,744033029,
+7777,2556,1592,T,극대화,3549828161,
+7778,2619,1592,T,기력 획득,1587379851,
+7779,2643,1807,T,포악함,3169811489,
+7780,2585,1807,T,추가 투사체,3968716431,
+7781,1985,1494,T,보강,3616384966,
+7782,1926,1494,T,시전 속도,898961067,
+7783,1888,1735,T,결의,3169811489,
+7784,1946,1735,T,피해 증가,1620674625,
+7785,2420,1856,T,피해 증가,1620674625,
+7786,2420,1917,T,감속,1214347041,
+7787,2202,1903,T,취약,1711395052,
+7788,2202,1962,T,포악함,3169811489,
+7789,2116,1902,T,관통과 규모,2307159530,
+7790,2116,1962,T,행운의 적중,1014279793,
+7791,1902,1913,T,감속 및 이동 속도,146159251,
+7792,1902,1859,T,기력 소모량 감소,1994634449,
+7661,3057,2128,S,쇠못 덫,4095714092,
+7664,3336,2128,U,수렁에 빠진 명사수,3358809279,b
+7668,2909,1870,S,그림자 걸음,446244646,
+7669,3191,1828,U,안전한 도착,446244646,b
+7678,3143,1769,U,보이지 않는 시야,446244646,a
+7686,3191,2427,U,폭파,1561866532,b
+7687,2909,2382,S,질주,1561866532,
+7691,3291,2067,U,감기 전염,1980909659,a
+7694,3143,2490,U,만반의 준비,1561866532,c
+7735,3143,1884,U,책략,446244646,c
+7736,3291,2189,U,악성 독,1800745969,c
+7737,3143,2364,U,메아리,1561866532,a
+7793,2971,1721,T,취약,1711395052,
+7794,3027,1721,T,재사용 대기시간,1643528245,
+7795,3059,1917,T,저지 불가,3921071145,
+7796,2991,1917,T,쪼개기,2307159530,
+7797,3131,1999,T,지속시간,833791648,
+7798,3191,1999,T,포악함,3169811489,
+7799,3229,2254,T,극대화,835918151,
+7800,3165,2254,T,크기,2307159530,
+7801,2986,2319,T,극대화 확률,835918151,
+7802,3039,2319,T,약화,1711395052,
+7803,3070,2528,T,충전 및 재사용 대기시간 감소,2920834280,
+7804,3012,2528,T,결의,3169811489,
+7659,2202,2873,S,연막탄,1196437418,
+7674,2204,2401,S,어둠의 장막,3340286619,
+7676,1967,2423,U,복수혈전,3057540394,c
+7677,2505,2639,S,맹독 덫,3831419091,
+7680,2779,2639,U,침투자,3831419091,b
+7683,1918,2361,U,범람,3340286619,b
+7702,2731,2699,U,동상 덫,3814921826,c
+7710,1918,2918,U,실루엣,1196437418,b
+7711,1967,2856,U,독 수류탄,2438399663,a
+7718,2029,2639,S,은신,2096441689,
+7719,1796,2693,U,비밀을 품은 운명,1818791500,c
+7720,1751,2639,U,만회,2096441689,b
+7738,1796,2582,U,계산,2096441689,a
+7739,1967,2980,U,환영 수류탄,3996462973,c
+7740,2731,2576,U,오염,3831419091,a
+7741,1967,2298,U,그림자 춤꾼,3340286619,a
+7805,1923,2772,T,포악함,3169811489,
+7806,1864,2772,T,저지 불가,3921071145,
+7807,1913,2515,T,결의,3169811489,
+7808,1967,2515,T,기력,4274383807,
+7809,2094,3015,T,충전 또는 기력 소모량 감소,2920834280,
+7810,2042,3015,T,취약,1711395052,
+7811,2074,2812,T,크기,2307159530,
+7812,2130,2812,T,지속시간 및 공격력 증가,833791648,
+7813,2608,2764,T,결의,3169811489,
+7814,2661,2764,T,충전 횟수,2920834280,
+7815,2566,2515,T,넘어뜨리기,4204752281,
+7816,2626,2515,T,취약,1711395052,
+7817,2097,2469,T,치유,7099689,
+7818,2034,2469,T,소모 확률,2920834280,
+7819,2077,2259,T,치명타,3549828161,
+7820,2135,2259,T,이동 속도,146159251,
+7670,2355,3260,S,냉기 주입,3825033762,
+7672,2738,3369,S,독 주입,7199608,
+7679,2116,3197,U,얼어붙은 심장,3825033762,a
+7684,3016,3415,U,소진,7199608,b
+7688,3016,3110,U,어두운 춤,1565262918,b
+7689,2738,3151,S,암흑 주입,1565262918,
+7715,2971,3357,U,독성 손길,7199608,a
+7716,2074,3260,U,예비 전지,3825033762,b
+7717,2971,3046,U,풍토병,1565262918,a
+7742,2971,3168,U,암행,1565262918,c
+7743,2971,3476,U,부식성 고리,7199608,c
+7744,2116,3319,U,결정 증류,3825033762,c
+7821,2802,3008,T,취약,1711395052,
+7822,2863,3008,T,지속시간,833791648,
+7823,2900,3213,T,포악함,3169811489,
+7824,2841,3213,T,제압,744033029,
+7825,2813,3306,T,기력,4274383807,
+7826,2870,3306,T,지속시간,833791648,
+7827,2900,3517,T,재사용 대기시간,1643528245,
+7828,2843,3517,T,극대화,2281909844,
+7829,2243,3390,T,제압,744033029,
+7830,2186,3390,T,결의,3169811489,
+7831,2233,3130,T,재사용 대기시간,1643528245,
+7832,2290,3130,T,기력,4274383807,
+7695,2738,4006,S,화살비,914686433,
+7696,2355,4006,S,복제된 그림자,1493282523,
+7697,2548,4201,S,죽음의 덫,1014847393,
+7698,2070,4005,U,각성,1493282523,b
+7699,2116,4064,U,보초,4017507106,c
+7700,2547,4483,U,죽음의 구덩이,1014847393,b
+7713,3016,4005,U,급속 홍수,914686433,b
+7714,2971,4064,U,부서지는 파도,914686433,c
+7745,2971,3948,U,우기,914686433,a
+7746,2614,4439,U,폭발적인 발동,1014847393,a
+7747,2478,4439,U,급살,1014847393,c
+7748,2116,3948,U,근성,1493282523,a
+7833,2696,4268,T,재사용 대기시간,1643528245,
+7834,2696,4317,T,회피,1539931079,
+7835,2396,4357,T,결의,3169811489,
+7836,2396,4305,T,약화,1711395052,
+7837,2247,4148,T,재사용 대기시간,1643528245,
+7838,2192,4148,T,결의,3169811489,
+7839,2237,3863,T,저지 불가,3921071145,
+7840,2288,3863,T,약화 및 취약,1711395052,
+7841,2797,3863,T,재사용 대기시간,1643528245,
+7842,2850,3863,T,이중 피해,1620674625,
+7843,2894,4148,T,포악함,3169811489,
+7844,2843,4148,T,시전 속도 및 행운의 적중,898961067,`;
+const JN='1,1881,1609 2,1985,1549 3,1946,1679 4,2918,822 5,2809,779 6,2857,863 7,2167,822 8,2276,779 9,2233,866 10,2028,2918 11,2130,2873 12,2094,2961 13,2654,1398 14,2541,1357 15,2586,1441 16,3232,2128 17,3131,2061 18,3165,2189 19,2167,1123 20,2266,1078 21,2234,1168 22,3079,1828 23,2971,1783 24,3016,1870 25,2178,3260 26,2290,3197 27,2243,3327 28,2308,1968 29,2350,1858 30,2268,1903 31,2907,3415 32,2813,3369 33,2843,3455 34,2545,708 35,2478,813 36,2611,766 37,2029,2361 38,2135,2319 39,2097,2401 40,2671,2639 41,2608,2704 42,2566,2575 43,1902,1291 44,1967,1336 45,2009,1252 46,3082,2427 47,3012,2469 48,2986,2382 49,2907,3110 50,2802,3069 51,2841,3151 52,2920,1125 53,2825,1080 54,2855,1165 55,2909,4006 56,2797,3922 57,2843,4092 58,2180,4005 59,2247,4092 60,2288,3922 61,2547,4373 62,2629,4268 63,2457,4305 64,2651,1700 65,2556,1657 66,2585,1743 67,1858,2639 68,1923,2705 69,1967,2575 70,2009,1968 71,2052,1902 72,1967,1859';
+const EG='7653-j1 7653-j2 7653-j3 7654-j4 7654-j5 7654-j6 7655-j7 7655-j8 7655-j9 7659-j10 7659-j11 7659-j12 7660-j13 7660-j14 7660-j15 7661-j16 7661-j17 7661-j18 7662-j19 7662-j20 7662-j21 7668-j22 7668-j23 7668-j24 7670-j25 7670-j26 7670-j27 7671-j28 7671-j29 7671-j30 7672-j31 7672-j32 7672-j33 7673-j34 7673-j35 7673-j36 7674-j37 7674-j38 7674-j39 7677-j40 7677-j41 7677-j42 7682-j43 7682-j44 7682-j45 7687-j46 7687-j47 7687-j48 7689-j49 7689-j50 7689-j51 7692-j52 7692-j53 7692-j54 7695-j55 7695-j56 7695-j57 7696-j58 7696-j59 7696-j60 7697-j61 7697-j62 7697-j63 7701-j64 7701-j65 7701-j66 7718-j67 7718-j68 7718-j69 7670-h333 7672-h333 7689-h333 h333-h334 7661-h331 7668-h331 7687-h331 h331-h332 7653-h330 7660-h330 7671-h330 7682-h330 7701-h330 h330-7721 h331-h330 7654-h329 7655-h329 7662-h329 7673-h329 7692-h329 h330-h329 7695-h334 7696-h334 7697-h334 7659-h332 7674-h332 7677-h332 7718-h332 h333-h332 7663-j7 7707-j7 j7-7727 7665-j19 7705-j19 j19-7726 7675-j34 7703-j34 j34-7728 7656-j4 7706-j4 j4-7729 7693-j52 7704-j52 j52-7730 7685-j43 7709-j43 j43-7731 7657-j1 7666-j1 j1-7732 7690-j28 7712-j28 j28-7733 7658-j64 7708-j64 j64-7725 7667-j13 7681-j13 j13-7724 7669-j22 7678-j22 j22-7735 7686-j46 7694-j46 j46-7737 7664-j16 7691-j16 j16-7736 7676-j37 7683-j37 j37-7741 7710-j10 7711-j10 j10-7739 7680-j40 7702-j40 j40-7740 7719-j67 7720-j67 j67-7738 7684-j31 7715-j31 j31-7743 7688-j49 7717-j49 j49-7742 7679-j25 7716-j25 j25-7744 7721-j70 7721-j71 7721-j72 j70-7722 j70-7723 j70-7734 j20-7751 j20-7752 j21-7749 j21-7750 j8-7755 j8-7756 j35-7757 j35-7758 j9-7753 j9-7754 j36-7759 j36-7760 j5-7762 j5-7763 j6-7761 j6-7764 j53-7765 j53-7766 j54-7767 j54-7768 j44-7769 j44-7770 j45-7771 j45-7772 j14-7773 j14-7774 j15-7775 j15-7776 j65-7777 j65-7778 j66-7779 j66-7780 j2-7781 j2-7782 j3-7783 j3-7784 j29-7785 j29-7786 j30-7787 j30-7788 j71-7789 j71-7790 j72-7791 j72-7792 j23-7793 j23-7794 j24-7795 j24-7796 j17-7797 j17-7798 j18-7799 j18-7800 j47-7803 j47-7804 j48-7801 j48-7802 j68-7805 j68-7806 j69-7807 j69-7808 j11-7811 j11-7812 j12-7809 j12-7810 j41-7813 j41-7814 j42-7815 j42-7816 j38-7819 j38-7820 j39-7817 j39-7818 j50-7821 j50-7822 j51-7823 j51-7824 j32-7825 j32-7826 j33-7827 j33-7828 j26-7831 j26-7832 j27-7829 j27-7830 7700-j61 7746-j61 7747-j61 j62-7833 j62-7834 j63-7835 j63-7836 7698-j58 7699-j58 7748-j58 j59-7837 j59-7838 j60-7839 j60-7840 7713-j55 7714-j55 7745-j55 j56-7841 j56-7842 j57-7843 j57-7844';
+const HB=[[329,2548,1078,"basic"],[330,2252,1610,"core"],[331,2846,2128,"agility"],[332,2247,2639,"subterfuge"],[333,2545,3260,"imbuements"],[334,2548,4006,"ultimate"]];
+const KEYS=['1','2','3','4','좌클릭','우클릭'];
+let AL={},PLAN=[];
+const N={};NODES.split('\n').forEach(l=>{const[i,x,y,t,n,ic,o]=l.split(',');N[i]={i,m:0,x:x-1631,y:y-126,t,n,ic,o}});
+const P={...N};JN.split(' ').forEach(l=>{const[i,x,y]=l.split(',');P['j'+i]={x:x-1631,y:y-126}});HB.forEach(h=>P['h'+h[0]]={x:h[1]-1631,y:h[2]-126});
+MECH.forEach(m=>P[m[0]]=N[m[0]]={i:m[0],m:1,x:m[1]-1631,y:m[2]-126,t:m[3],n:m[4],ic:m[5]});
+const si=i=>R+(N[i].ic.includes('/')?N[i].ic:'skills/loh/'+N[i].ic)+'.webp',TR=R+'skilltree/';
+const ru='2593128735',G=n=>R+'gems/'+n+'.webp',Q=n=>R+'runes/'+n+'.webp',GN={[ru]:'웅장한 루비','733033175':'웅장한 에메랄드','1150731321':'웅장한 다이아몬드'},QN={tam:'탐 (Tam)',vex:'벡스 (Vex)',poc:'포크 (Poc)',que:'쿠에 (Que)',cir:'Cir',gar:'Gar'};
+const cd='재사용 대기시간 감소',ml='최대 생명력',cm='극대화 피해 배수[x]',vm='취약 피해 배수[x]',cc='극대화 확률',ar='모든 원소 저항';
+const C=n=>R+'talismans/charms/'+n+'.webp',CP=[[50,27],[70.8,38.7],[70.8,60.2],[50,72.6],[29.2,60.2],[29.2,38.7]];
+const DS={"7653":"전방의 적들을 4번 마구 찌르고 베어 각각의 적에게 총 8,860의 피해를 줍니다.","7654":"적을 추적하고 심장을 관통하는 화살을 발사하여 2,260의 피해를 줍니다.","7655":"적을 빠르게 찔러 2,034의 피해를 주고, 차원 이동을 해 4초 동안 방해받지 않습니다. 적을 통과해 움직이면 차원 이동 지속시간이 초기화됩니다.","7656":"심장추적자가 30% 확률로 추가 화살을 발사합니다. 심장추적자가 극대화로 적중하면, 제압 중첩을 1 부여합니다.","7657":"연타의 범위가 50% 증가하고 기력 소모량이 15로 감소합니다. 연타가 적에게 적중할 때마다 연타의 공격력이 4초 동안 3%씩, 최대 75%까지 증가합니다.","7658":"연발 사격이 수류탄 기술로도 취급됩니다. 연발 사격이 수류탄을 탑재한 화살을 발사합니다. 화살은 튕기지 않고 폭발하며 1,017의 피해를 줍니다.","7659":"적에게 연기가 피어오르는 혼합물을 던져 4,068의 피해를 주고 4초 동안 멍해지게 합니다.","7660":"화살 5개를 넓게 발사하여 각각 4,520의 피해를 주고 최대 2번 관통합니다. 화살은 같은 대상에게 두 번 이상 적중할 수 없습니다.","7661":"땅에 쇠못 덫을 던져 2,712의 피해를 줍니다. 영향을 받는 적들이 매초 452의 피해를 받고 50% 감속됩니다. 이 효과는 6초 지속됩니다.","7662":"적을 근접 공격하여 2,938의 피해를 주고, 4초 동안 1.0초마다 기력도 3 획득합니다.","7663":"칼날 차원 이동이 2,543의 피해를 주고, 칼날 차원 이동으로 방해받지 않음 상태가 된 동안 섬광 수류탄을 2개 떨어뜨립니다. 수류탄은 각각 플레이어가 통과하는 적들에게 509의 피해를 줍니다.","7664":"쇠못 덫이 적을 감속시키지 않고, 그 대신 명사수 기술로도 취급되어 지속시간에 걸쳐 24개의 관통 단검을 던집니다. 단검은 각각 271의 암흑 피해를 줍니다. 쇠못 덫으로 피해를 받은 적은 4초 동안 취약해집니다.","7665":"원기의 일격이 5,142의 피해를 주고, 3번째 시전할 때마다 결의 1중첩과 포악함 1중첩을 얻습니다.","7666":"연타가 주위의 적에게 원형으로 피해를 주며 15,505의 피해를 줍니다.","7667":"탄막이 7,685의 피해를 주고 추가 화살 2개를 발사합니다. 모든 화살의 이동 속도가 증가하며, 추가 적 2마리를 관통합니다.","7668":"그림자를 통해 빠르게 이동한 후 대상을 후방에서 찔러 3,616의 피해를 주고 처형합니다. 이후 4초 동안 이동 속도가 15% 증가합니다.","7669":"그림자 걸음이 주 대상을 3초 동안 멍해지게 하고, 대상의 발밑에 섬광 수류탄을 4개 남깁니다. 수류탄은 각각 452의 피해를 줍니다.","7670":"무기에 6초 동안 혹한의 에너지를 주입합니다. 주입되어 있는 동안 주입 가능 기술이 냉기 피해를 주고, 적에게 적중당 25%의 오한을 느끼게 하고, 4초 동안 적들을 약화시킵니다.","7671":"직선상의 모든 적을 관통하는 화살을 발사하여 6,781의 피해를 줍니다.","7672":"6초 동안 무기에 치명적인 독을 주입합니다. 주입되어 있는 동안 다음 주입 가능 기술이 독 피해를 주고 6초에 걸쳐 기본 공격력의 100%에 해당하는 중독 피해를 추가로 부여합니다.","7673":"짧게 칼날을 던져 2,034의 피해를 줍니다.","7674":"자신을 최대 5개의 그림자로 둘러쌉니다. 활성화된 그림자 하나당 모든 원소 저항이 8.0% 증가합니다. 최대 개수의 그림자를 보유하고 있으면 직접 피해가 20.0% 감소합니다. 자신이 직접 피해를 받을 때마다 그림자 하나가 소모됩니다.","7675":"구멍 뚫기가 2,543의 피해를 주고 3번째로 사용할 때마다 공격이 최대 3번 튕깁니다. 감속된 적에게 적중하면 항상 튕깁니다.","7676":"어둠의 장막의 그림자가 소모될 때, 폭발하며 차가운 회오리를 일으켜 주변 적들에게 2,712의 피해를 주고 30%의 오한을 느끼게 합니다.","7677":"1.3초 후 장전되는 덫을 설치합니다. 덫은 적이 범위 내에 들어오면 발동하며, 해당 범위에 있는 적들에게 9초에 걸쳐 24,410의 중독 피해를 줍니다. 덫은 한 번에 4개까지 장전할 수 있습니다.","7678":"그림자 걸음이 추가 충전을 얻으며 적을 처치하면 충전을 하나 돌려받습니다. 그림자 걸음 시전 시 5초 동안 피해가 15%, 최대 75%까지 증가합니다.","7679":"냉기 주입된 기술이 4초 동안 적들을 취약하게 합니다. 냉기 주입의 지속시간이 50% 증가합니다.","7680":"맹독 덫의 재사용 대기시간이 3.0초 감소합니다. 맹독 덫의 충전 시간이 없어지고, 사용해도 은폐 상태가 유지되며, 은폐 중에 재사용 대기시간이 발동하지 않습니다. 은폐를 해제할 때 모든 맹독 덫이 작동하고 맹독 덫의 재사용 대기시간이 시작됩니다.","7681":"탄막이 관통하지 않고 발사되는 화살이 2개 감소합니다. 탄막의 화살이 각각 섬광 수류탄을 1개 떨어뜨려 피해를 1,130 줍니다.","7682":"적을 칼날로 꿰뚫어 1,899의 피해를 줍니다. 1.5초 후에는 칼날이 돌아오면서 적을 관통하여 4,424의 피해를 줍니다.","7683":"어둠의 장막이 모든 원소 저항을 부여하지 않고, 그 대신 그림자 하나당 기력 재생을 15% 증가시킵니다.","7684":"주입된 동안, 보강의 치유 속도가 50% 빨라집니다.","7685":"회전 칼날이 돌아온 후 짧은 시간 동안 적들을 가르고 나선형으로 뻗어 나가며 적중할 때마다 1,769의 피해를 줍니다.","7686":"질주가 수류탄 기술로도 취급됩니다. 질주가 폭발하며 주변 적들을 주변 적들을 2초 동안 넘어뜨리고, 10,284의 피해를 줍니다.","7687":"앞으로 질주하며 적을 베어 2,938의 피해를 줍니다. 적중당한 적은 4초 동안 30%만큼 느려집니다.","7688":"피하기나 질주를 사용해 암흑 주입에 걸린 적을 통과하면 4초 동안 은폐 상태가 되고, 감염을 폭발시켜 50% 증가한 피해를 줍니다.","7689":"6초 동안 무기에 부패한 암흑을 주입합니다. 주입되어 있는 동안 주입 가능 기술이 암흑 피해를 주고 적을 6초 동안 반복적으로 감염시킵니다. 감염된 적은 사망 시 폭발하여 주변 적들에게 중첩 하나당 1,808의 피해를 줍니다. 적이 죽기 전에 감염이 만료되면, 해당 적에게만 중첩 하나당 2,712의 피해를 줍니다.","7690":"꿰뚫는 사격이 환영 2마리를 소환합니다. 환영도 대상을 향해 사격하여 각각 2,712의 피해를 줍니다.","7691":"쇠못 덫이 이제 냉기 피해를 주고 적에게 매초 15%의 오한을 적용합니다.","7692":"적에게 강력한 화살을 발사하여 2,260의 피해를 주고 근거리에 있는 적들을 몰아서 밀쳐 냅니다. 몰기는 적 하나당 2초에 한 번씩만 발동합니다.","7693":"강력한 화살의 몰기가 근거리에 있는 적을 밀쳐내지 않고, 그 대신 화살 3개마다 화살 폭풍을 일으켜 적들에게 5,085의 피해를 주고 2초 동안 50% 감속시킵니다.","7694":"질주가 끝날 때 4초 동안 은폐 상태에 진입하고 포악함 중첩을 1 획득합니다. 이 수치는 기술 등급 5개마다 1 증가합니다.","7695":"넓은 지역에 화살비가 쏟아져 20,342의 피해를 주고 적을 3초 동안 이동 불가 상태로 만듭니다.","7696":"15초 동안 플레이어의 행동을 흉내 내는 그림자를 소환합니다. 복제된 그림자는 플레이어 피해의 40%에 해당하는 피해를 줍니다.","7697":"행운의 적중 확률: 15% 1.3초 후 장전되는 덫을 설치합니다. 덫은 적이 범위 내에 들어오면 발동하여 해당 범위에 총 9,041의 피해를 줍니다.","7698":"복제된 그림자가 환영 기술로도 취급되고, 지속시간이 50% 감소합니다.","7699":"복제된 그림자가 명사수 기술이자 덫 기술이 되고, 1.0초마다 관통하는 화살 3개를 발사하는 움직이지 않는 그림자를 소환합니다. 화살은 각각 904의 피해를 줍니다. 복제된 그림자가 충전을 2 추가로 획득하고, 재사용 대기시간이 20초 감소합니다. 복제된 그림자는 한 번에 최대 3개만 활성화해 둘 수 있습니다.","7700":"죽음의 덫이 적들을 끌어당기고 4초 동안 취약하게 하고 넘어뜨립니다. 죽음의 덫이 충전을 1 추가로 획득하고 재사용 대기시간이 15초 감소합니다.","7701":"화살 7개를 빠르게 발사하여 각각 1,356의 피해를 주고 2번 튕깁니다.","7702":"맹독 덫이 중독 피해를 주지 않고 그 대신 42,718의 동상 피해를 주고, 매초 적들에게 20%의 오한을 느끼게 합니다.","7703":"구멍 뚫기가 암살 기술이 됩니다. 구멍 뚫기가 3개의 칼날을 흩뿌려 각각 기본 공격력의 60%만큼 피해를 줍니다. 한 번에 적에게 칼날 3개를 모두 적중시키면 해당 적은 4초 동안 취약해집니다.","7704":"강력한 화살이 밀려난 적을 1초 동안 이동 불가 상태로 만들고 3,955의 피해를 줍니다. 강력한 화살의 밀쳐내기 범위가 50% 증가합니다.","7705":"원기의 일격이 기동력 기술로도 취급됩니다. 원기의 일격을 시전하면 대상을 향해 질주하여 5,142의 피해를 주고 3초 동안 이동 속도가 10% 증가합니다.","7706":"심장추적자가 적을 최대 1회 추가로 관통하고, 다음 4초 동안 적중한 적에게 주는 피해가 10%씩, 최대 40%까지 증가합니다.","7707":"칼날 차원 이동이 2,543의 암흑 피해를 주고, 칼날 차원 이동으로 방해받지 않음 상태에서 적을 통과해 움직이면 자동으로 그 적을 칼날 차원 이동으로 공격합니다.","7708":"연발 사격이 1,695의 피해를 주고, 시전 속도가 50% 증가하고, 기력 소모량이 15로 감소합니다.","7709":"회전 칼날에 꿰뚫린 적들이 멍해집니다. 자신의 회전 칼날이 돌아오면 칼날이 통과한 적 하나당 재사용 대기 중인 기술들의 재사용 대기시간이 0.10초씩, 최대 2초까지 감소합니다. 회전 칼날이 주는 피해가 75% 증가합니다.","7710":"연막탄이 적을 멍해지게 하지 않고, 그 대신 플레이어의 발밑에 그림자 구름을 만듭니다. 구름 안에 있는 동안 극대화 확률을 5.0% 획득하고 1초마다 은폐 상태가 됩니다.","7711":"연막탄이 이제 독 피해를 주고, 6초에 걸쳐 4,068의 중독 피해를 추가로 줍니다.","7712":"꿰뚫는 사격의 발사 시간이 100% 길어지지만 더 크고 더 강력한 화살을 발사하여 23,732의 피해를 줍니다.","7713":"화살비가 5 화살 폭풍도 방출합니다. 폭풍은 주위 적들을 대상으로 하여, 각각 4,068의 피해를 줍니다.","7714":"화살비가 측면에서 더 짧은 사격으로 가해지고 이동 불가를 유발하지 않으며, 그 대신 28,479의 피해를 주고 적들을 중앙을 향해 밀쳐내고 4초 동안 취약하게 합니다.","7715":"독 주입의 지속 효력이 40% 증가합니다. 독 주입이 적을 하나의 적을 연속으로 중독시킬 때마다 해당 적에 대한 독 주입의 효력이 5%씩, 최대 50%까지 증가합니다.","7716":"행운의 적중: 냉기 주입된 기술이 최대 50% 확률로 플레이어를 6초 동안 최대 생명력의 3.0%, 최대 30%에 해당하는 보호막으로 에워쌉니다. 이 보호막은 기력 소모량을 20% 감소시킵니다.","7717":"암흑 주입으로 감염시킨 적은 감염이 종료될 때까지 매초 1,808의 피해를 받습니다.","7718":"시야에서 사라지며 5초 동안 향상된 방식으로 은폐 상태가 되어, 피해를 받아도 해당 효과가 사라지지 않습니다. 또한 은신의 지속시간 동안 저지 불가 상태가 되고, 이동 속도가 30% 증가하며, 방해받지 않습니다. 은신 도중에 공격 기술을 사용하면 은신이 해제됩니다.","7719":"은신을 해제할 때, 주위 모든 적이 4초 동안 그림자 안개에 휩싸여 취약해지고, 안개가 만료되면 폭발하며 6,781의 암흑 피해를 줍니다.","7720":"은신 상태에 들어가면 5초에 걸쳐 최대 생명력의 20.0%만큼 보강됩니다. 은신 해제 시 근거리에 있는 적을 2초 동안 넘어뜨립니다.","7721":"정신을 집중해 주변 적에게 칼날을 날리고 칼날 하나당 각각 2,351의 피해를 줍니다. 공격 속도가 던지는 칼날의 개수가 아닌 피해를 증가시킵니다.","7722":"칼날의 춤이 5개의 칼을 부채꼴로 던집니다. 칼은 각각 1,645의 피해를 줍니다.","7723":"칼날이 적중 시 50% 확률로 산산조각 나며 금속 파편 6개가 되어, 1,175의 피해를 줍니다. 칼날의 춤이 명사수 기술이 됩니다.","7724":"탄막의 화살이 공중으로 발사되고, 꽂힐 때 1,357의 피해를 줍니다. 화살은 각각 적중시킨 적이 4초 동안 탄막으로 받는 피해를 15%씩, 최대 75%까지 증가시킵니다. 탄막이 화살 폭풍도 일으켜 904의 피해를 줍니다.","7725":"연발 사격이 2,170의 피해를 주고 1마리의 추가 대상에게 튕깁니다.","7726":"원기의 일격이 넓게 갈라 3,820의 냉기 피해를 주고, 공격 1회당 적들이 20%의 오한을 느끼게 합니다.","7727":"칼날 차원 이동의 차원 이동이 4초 더 지속되고, 활성화되어 있는 동안 플레이어의 이동 속도가 15% 증가합니다. 적을 통과해 움직이면 칼날 차원 이동이 강화되어, 활성화되어 있는 동안 75% 증가한 피해를 줍니다.","7728":"구멍 뚫기가 6초에 걸쳐 기본 피해의 25%를 중독 피해로 적용하고, 대상 주위의 적 최대 2마리도 중독시킵니다. 이렇게 중독되는 적은 항상 구멍 뚫기에 관통당하고, 해당 적에 대한 극대화 확률이 10% 증가합니다.","7729":"심장추적자의 재사용 대기시간이 10초로 변경되고, 화살이 왼쪽과 오른쪽으로 2개 추가로 발사되어 1,356의 피해를 줍니다. 2개 이상의 화살이 같은 적에게 적중하면, 주변의 적들을 끌어당깁니다.","7730":"강력한 화살이 적중한 처음 적을 관통하고 3,729의 피해를 주고, 30% 확률로 적들을 처형합니다.","7731":"회전 칼날이 환영도 1개 소환하여 주위 대상을 공격하게 합니다. 환영은 꿰뚫을 때 1,424의 피해를, 돌아올 때 3,318의 피해를 줍니다.","7732":"연타가 기동력 기술로도 취급됩니다. 연타로 주는 피해가 75% 증가하고, 시전 시 대상에게 질주하고 4초 동안 이동 속도가 10% 증가합니다.","7733":"꿰뚫는 사격이 적에게 피해를 줄 때마다 2개의 추가 화살이 양쪽으로 갈라져 날아갑니다. 이 갈래 화살은 꿰뚫는 사격 기본 공격력의 50%만큼 피해를 주며 갈라지지 않습니다.","7734":"칼날의 춤이 칼이 아닌 수류탄을 떨어뜨립니다. 수류탄은 각각 4,701의 피해를 줍니다. 칼날의 춤이 수류탄 기술로도 취급됩니다.","7735":"그림자 걸음에 대상이 필요 없어지고, 시작 위치에 미끼를 남깁니다. 미끼는 주위 적들을 도발하고 2초 후에 폭발하며 3,255의 암흑 피해를 줍니다. 그림자 걸음의 재사용 대기시간이 12초로 증가합니다.","7736":"작은 쇠못 덫을 3개 던집니다. 쇠못 덫은 독 피해를 주고 6초에 걸쳐 4,746의 중독 피해를 줍니다. 이 중독의 영향을 받은 적들은 약화됩니다.","7737":"환영이 플레이어를 따라 질주하며 5,877의 피해를 줍니다. 적중한 적 하나당 질주의 재사용 대기시간이 1초씩, 최대 5초까지 감소합니다.","7738":"은신 시전 시 제압 중첩을 4 얻습니다. 은신을 해제할 때, 다음 6초 동안 극대화 확률이 10.0% 증가합니다.","7739":"연막탄이 적을 멍해지게 하지 않고 4,068의 암흑 피해를 줍니다. 연막탄이 터질 때 환영도 생성되고, 환영은 수류탄을 1개 남겨 3,051의 피해를 줍니다. 연막탄이 핵심 기술로도 취급되고, 재사용 대기시간이 없으며 기력을 40 소모합니다.","7740":"맹독 덫이 발동할 때 격발하여 7,323의 추가 피해를 줍니다. 이 격발에 적중당한 적은 맹독 덫으로 받는 피해가 40% 증가합니다.","7741":"어둠의 장막 시전 시 회피 확률이 2초 동안 50% 증가합니다. 어둠의 장막의 활성화된 그림자가 1개 이상일 때 회피 확률을 10.0% 획득합니다.","7742":"감염이 만료되면 폭발도 합니다. 행운의 적중: 암흑 주입된 기술이 최대 50% 확률로 환영을 생성합니다. 환영은 1초 후에 폭발하며 5,424의 피해를 줍니다. 이 효과는 0.50초에 한 번씩만 발동되며 공격 속도에 영향을 받습니다.","7743":"주입된 동안 부식의 규모가 100% 증가합니다. 독 주입의 영향을 받는 적 한 마리당 기력 재생량이 10%씩, 최대 100%까지 증가합니다.","7744":"냉기 주입 시전 시 6초 동안 플레이어 주위에 차가운 기운이 방출되어, 3,390의 냉기 피해를 주고 0.5초마다 안에 있는 적들에게 15%의 오한을 느끼게 합니다.","7745":"화살비가 이동 불가를 유발하지 않고, 그 대신 첫 번째 사격이 적들을 3초 동안 넘어뜨립니다. 화살비 시전 시 제압 중첩이 4 소모되어 2번의 추가 사격을 가해, 매번 8,137의 피해를 줍니다.","7746":"죽음의 덫이 수류탄 기술로도 취급됩니다. 죽음의 덫이 16개의 섬광 수류탄을 함께 방출합니다. 수류탄은 각각 폭발하며 904의 피해를 줍니다.","7747":"죽음의 덫의 충전 시간이 50% 감소하고, 범위 내에 총 12,657의 피해를 줍니다. 죽음의 덫이 제압 중첩을 4 소모하여 충전 시간을 100% 감소시키고 피해를 50% 증가시킵니다.","7748":"복제된 그림자가 있는 동안 최소 포악함이 4 증가합니다. 복제된 그림자의 지속시간이 5초 증가하고, 주는 피해가 25% 증가합니다.","7749":"원기의 일격이 적에게 적중한 후 4초 동안 1.0초마다 최대 생명력의 2%만큼 생명력을 회복합니다.","7750":"원기의 일격이 적에게 적중하면 해당 적이 4초 동안 취약해집니다.","7751":"같은 적에게 공격이 처음 적중할 때 원기의 일격 시전 속도가 4초 동안 5%씩, 최대 20%까지 증가합니다.","7752":"원기의 일격으로 적을 적중시킨 후 1.0초마다 기력을 2 추가로 획득합니다. 근거리에 있는 적이 군중 제어 상태가 되면 추가 기력 획득량이 4로 증가합니다.","7753":"적을 통과해 움직일 때 결의 중첩을 1 획득합니다.","7754":"적을 통과해 움직일 때 제압 중첩을 1 획득합니다.","7755":"적을 통과해 움직일 때 기력을 4 획득합니다.","7756":"While Blade Shift is active, gain +600 and 20.0%[x] Resistance to All Elements.","7757":"구멍 뚫기가 적에게 피해를 주면 기력을 3 얻고, 그 적이 군중 제어 상태면 기력을 2 얻습니다.","7758":"구멍 뚫기가 4초 동안 적들을 20% 감속시킵니다. 극대화 시 적들이 2초 동안 이동 불가 상태가 됩니다.","7759":"구멍 뚫기를 3번째 사용할 때마다 제압 중첩을 1 1 얻습니다.","7760":"구멍 뚫기가 적 1마리를 관통하고, 범위가 50% 증가합니다.","7761":"심장추적자가 적 1마리를 추가로 관통합니다.","7762":"심장추적자가 적에게 적중하면 해당 적에 대한 극대화 확률이 4초 동안 1%씩, 최대 5%까지 증가합니다.","7763":"심장추적자가 적에게 적중할 때 기력을 3 획득합니다.","7764":"심장추적자에 적중당한 적이 4초 동안 약화됩니다.","7765":"강력한 화살이 4초 동안 적들을 취약하게 합니다.","7766":"강력한 화살이 적에게 피해를 줄 때 기력을 3 획득하고, 적에게 몰기를 시도한 후 기력을 추가로 4 획득합니다.","7767":"강력한 화살이 적에게 몰기를 시도한 후 포악함 중첩을 1 부여합니다.","7768":"강력한 화살이 적에게 몰기를 시도한 후 제압 중첩을 1 부여합니다.","7769":"회전 칼날로 적을 꿰뚫을 때, 결의 중첩을 1 획득합니다.","7770":"회전 칼날이 군중 제어 상태의 적이나 약화된 적에게 주는 피해가 20% 증가합니다.","7771":"회전 칼날의 기력 소모량이 24로 감소합니다.","7772":"회전 칼날이 최초로 적을 꿰뚫을 때 적을 처형합니다. 회전 칼날이 돌아올 때 주는 피해도 20% 증가합니다.","7773":"탄막의 기력 소모량이 24로 감소합니다.","7774":"탄막이 취약하거나 약화된 적들에게 주는 피해가 20% 증가합니다.","7775":"탄막의 시전 속도가 20% 증가합니다.","7776":"탄막 시전 시 제압 중첩을 1 소모하여 화살을 2개 추가로 발사하고, 모든 화살이 20% 증가한 피해를 줍니다.","7777":"연발 사격의 극대화 확률이 5% 증가합니다. 연발 사격으로 화살을 발사할 때마다 극대화 확률이 1% 증가하여, 7번째 화살에는 최대 7%까지 증가합니다.","7778":"각각의 화살이 취약하거나 약화된 적에게 처음 적중할 때 기력을 1 획득합니다.","7779":"포악함 중첩 하나당 연발 사격이 주는 피해가 4% 증가합니다.","7780":"연발 사격이 화살을 1개 추가로 발사합니다. 연발 사격을 시전하면 제압 중첩을 1 소모하여 화살을 2개 추가로 발사합니다.","7781":"연타가 처음으로 적에게 적중하면 최대 생명력의 3%만큼 보강됩니다.","7782":"연타의 시전 속도가 20% 증가합니다.","7783":"결의가 있는 동안 연타를 시전하면 4초 동안 회피 확률을 10% 얻습니다.","7784":"연타를 시전하면 연타가 주는 피해가 15%씩, 최대 45%까지 증가합니다. 이 보너스는 최대치에 도달한 후 초기화됩니다.","7785":"꿰뚫는 사격의 화살들이 주는 피해가 25% 증가합니다. 이 보너스는 화살이 관통하는 적 하나당 5% 감소합니다.","7786":"꿰뚫는 사격이 적중당한 적들을 4초 동안 40% 감속시킵니다.","7787":"꿰뚫는 사격이 취약 상태의 적에게 주는 피해가 20% 증가합니다.","7788":"포악함 중첩 하나당 꿰뚫는 사격이 주는 피해가 4% 증가합니다.","7789":"칼날의 춤의 칼이 33% 확률로 관통하고 수류탄의 폭발 범위가 25% 증가합니다.","7790":"칼날의 춤의 행운의 적중 확률이 20% 증가합니다.","7791":"칼날의 춤이 적중당한 적들을 4초 동안 25% 감속시키고, 정신 집중하는 동안 이동 속도를 12% 부여합니다.","7792":"칼날의 춤의 기력 소모량이 20으로 감소합니다.","7793":"그림자 걸음으로 적에게 피해를 주면 4초 동안 적에게 취약을 적용합니다.","7794":"그림자 걸음을 시전하면 재사용 대기시간이 3초 감소합니다.","7795":"그림자 걸음 시전 시 2초 동안 저지 불가 상태가 됩니다.","7796":"그림자 걸음의 찌르기 공격이 넓게 갈라, 가르기에 당한 대상들에게 원래 피해의 10%만큼 피해를 줍니다.","7797":"쇠못 덫의 지속시간이 2초 증가합니다.","7798":"쇠못 덫이 포악함 중첩을 1 부여합니다.","7799":"쇠못 덫 안의 적에 대한 극대화 확률이 3% 증가합니다. 적이 취약 상태일 경우 효과가 2배로 증가합니다.","7800":"쇠못 덫의 크기가 25% 증가합니다.","7801":"질주로 적에게 피해를 주면 적이 극대화로 적중당할 확률이 8초 동안 5% 증가합니다.","7802":"질주해서 통과하는 적들이 4초 동안 약화됩니다.","7803":"질주가 1회의 추가 충전을 얻고, 충전의 재사용 대기시간이 3초 감소합니다.","7804":"질주가 끝날 때 결의 중첩을 2 획득합니다.","7805":"시전하면 은신을 해제한 후 포악함 중첩을 2 얻습니다.","7806":"시전하면 은신을 해제한 후 저지 불가가 4초 동안 지속됩니다.","7807":"은신 시전 시 결의 중첩을 4 얻습니다.","7808":"은신을 시전하면 기력이 40 생성됩니다.","7809":"연막탄이 충전을 1 획득하거나 연막탄의 기력 소모량이 10 감소합니다.","7810":"연막탄에 적중당한 적들이 4초 동안 취약해집니다.","7811":"연막탄의 크기가 25% 증가합니다.","7812":"연막탄의 지속시간이 30% 증가하고 주는 피해가 25% 증가합니다.","7813":"맹독 덫 시전 시 결의 중첩을 2 얻습니다.","7814":"맹독 덫이 충전을 1 획득합니다.","7815":"맹독 덫이 발동할 때 적들을 2초 동안 넘어뜨립니다.","7816":"맹독 덫이 활성화될 때 4초 동안 적들을 취약하게 합니다.","7817":"어둠의 장막 그림자가 소모되면 최대 생명력의 10%를 회복합니다.","7818":"어둠의 장막의 그림자가 15% 확률로 소모되지 않습니다.","7819":"어둠의 장막 그림자가 1개 이상 활성화되어 있을 때 극대화 확률이 5% 증가합니다.","7820":"활성화된 어둠의 장막 그림자 하나당 5%의 이동 속도를 얻습니다.","7821":"암흑 주입된 기술과 암흑 주입이 적들을 4초 동안 취약하게 합니다.","7822":"암흑 주입의 감염이 만료될 때, 암흑 주입의 지속시간이 0.5초씩, 최대 5초까지 증가합니다.","7823":"암흑 주입의 감염이 만료될 때, 25% 확률로 포악함 중첩을 1 획득합니다.","7824":"암흑 주입 시전 시 제압 중첩을 2 얻습니다.","7825":"독 주입 시전 시 기력을 30 생성합니다. 근처의 중독된 적 하나당 생성량이 2씩 증가합니다.","7826":"독 주입의 지속시간이 2초 증가합니다. 독 주입 시전 시 포악함 중첩이 최대 2 소모되고, 소모된 포악함 1당 지속시간이 2 추가로 증가합니다.","7827":"행운의 적중: 독 주입이 주입된 기술이 최대 30% 확률로 독 주입 기술의 재사용 대기시간을 2초 감소시킵니다.","7828":"독 주입된 기술이 극대화로 적중하면 중독 피해가 25% 증가합니다.","7829":"냉기 주입을 받은 상태에서 적을 빙결시키면 제압 중첩을 1 획득합니다.","7830":"냉기 주입이 적에게 오한을 적용하면, 25% 확률로 결의 중첩을 1 획득합니다.","7831":"냉기 주입이 적에게 오한을 느끼게 할 때, 냉기 주입의 재사용 대기시간이 0.5초 감소합니다.","7832":"냉기 주입된 기술이 적에게 처음 적중할 때 기력을 4 얻습니다.","7833":"죽음의 덫으로 적을 처치하거나 정예 적에게 처음 피해를 주면 죽음의 덫의 재사용 대기시간이 1초 감소합니다.","7834":"죽음의 덫 시전 시 4초 동안 회피 확률을 50% 얻습니다.","7835":"결의가 있는 동안 죽음의 덫이 주는 피해가 20% 증가합니다.","7836":"죽음의 덫이 6초 동안 적들을 약화시킵니다.","7837":"복제된 그림자의 재사용 대기시간이 10초 감소합니다.","7838":"복제된 그림자를 시전하면 결의 중첩을 4얻습니다. 활성화된 복제된 그림자가 있는 동안 1초당 결의를 1 획득합니다.","7839":"복제된 그림자 시전 시 4초 동안 저지 불가 상태가 됩니다.","7840":"복제된 그림자 시전 시 주위 모든 적이 6초 동안 약화되고 취약해집니다.","7841":"화살비의 재사용 대기시간이 10초 감소합니다.","7842":"화살비가 주는 피해가 20% 증가하고 25% 확률로 2배의 피해를 줍니다.","7843":"화살비 시전 시 보유한 포악함 중첩 하나당 화살비가 주는 피해가 4% 증가합니다.","7844":"화살비의 시전 속도가 50% 증가하고 행운의 적중 확률이 50% 증가합니다.","9001":"전문화 칸에서 선택하세요. 기력을 75 소모하면 궁극기의 재사용 대기시간이 5초 감소합니다. 궁극기는 10초 동안 15%의 피해 감소를 부여합니다."};
+Object.assign(GN,{"2670646987":"왕실 자수정","4195971864":"왕실 사파이어","41568263":"왕실 해골","373023882":"왕실 토파즈","733033174":"왕실 에메랄드","2593128735":"웅장한 루비","733033175":"웅장한 에메랄드","1150731321":"웅장한 다이아몬드","373023883":"웅장한 토파즈","41568264":"웅장한 해골","4195971865":"웅장한 사파이어","2670646988":"웅장한 자수정","2593128734":"왕실 루비","1150731320":"왕실 다이아몬드","2593128737":"온전한 호라드림 루비","733033177":"온전한 호라드림 에메랄드","1150731323":"온전한 호라드림 다이아몬드","373023885":"온전한 호라드림 토파즈","41568266":"온전한 호라드림 해골","4195971867":"온전한 호라드림 사파이어","2670646990":"온전한 호라드림 자수정","2593128736":"호라드림 루비","733033176":"호라드림 에메랄드","1150731322":"호라드림 다이아몬드","373023884":"호라드림 토파즈","41568265":"호라드림 해골","4195971866":"호라드림 사파이어","2670646989":"호라드림 자수정"});
+Object.assign(QN,{ahu:'아후 (Ahu)',mal:'말 (Mal)',amn:'앰 (Amn)',eth:'에드 (Eth)',ort:'오르트 (Ort)',moni:'모니 (Moni)',cir:'시르 (Cir)',yax:'약스 (Yax)',ur:'우르 (Ur)',cem:'쳄 (Cem)',nagu:'나구 (Nagu)',neo:'네오 (Neo)',noc:'녹 (Noc)',zan:'잔 (Zan)',kaa:'카아 (Kaa)',feo:'페오 (Feo)',poc:'포크 (Poc)',lith:'리트 (Lith)',bac:'바크 (Bac)',yul:'율 (Yul)',igni:'이그니 (Igni)',xol:'졸 (Xol)',tam:'탐 (Tam)',ral:'랄 (Ral)',lo:'로 (Lo)',ber:'베르 (Ber)',sol:'솔 (Sol)',ith:'아이드 (Ith)',ist:'이스트 (Ist)',tir:'티르 (Tir)',gar:'가르 (Gar)',ner:'네르 (Ner)',lum:'룸 (Lum)',met:'메트 (Met)',ceh:'세흐 (Ceh)',ono:'오노 (Ono)',zid:'지드 (Zid)',tzic:'치크 (Tzic)',qua:'쿠아 (Qua)',kry:'크라이 (Kry)',tal:'탈 (Tal)',teb:'테브 (Teb)',tec:'테크 (Tec)',ton:'톤 (Ton)',tun:'툰 (Tun)',prid:'프리드 (Prid)',lac:'라크 (Lac)',mot:'모트 (Mot)',obr:'오브르 (Obr)',vex:'벡스 (Vex)',que:'쿠에 (Que)',eom:'엄 (Eom)',ohm:'오움 (Ohm)',kel:'켈 (Kel)',thul:'주울 (Thul)',jah:'자 (Jah)',yom:'욤 (Yom)',vohn:'본 (Vohn)',hel:'헬 (Hel)',wat:'와트 (Wat)',tu:'투 (Tu)'});
+const I_=n=>R+'items/loh/'+n+'.webp',U_=n=>R+'ui/slot-'+n+'.webp',mod=(a,o)=>{const b=[...a];for(const k in o)b[k]=o[k];return b},say=(a,t,d,o)=>mod(a,{...o,13:[t,d]});
+const PL=0,PLANS={"mid":[[7687,15,[7686,7801,7803],""],[7668,1,[7735,7794,7795],""],[7718,11,[7720],""],[7696,1,[7748,7838,7840],""],[7674,15,[7741,7818,7819],""],[7672,15,[7715],""],[7670,8,[7716],""],[7689,1,[7717],""]],"end":[[7687,15,[7686,7801,7803],""],[7668,1,[7735,7794,7795],""],[7718,11,[7738],""],[7696,1,[7748,7838,7840],""],[7674,15,[7741,7818,7819],""],[7672,15,[7715],""],[7670,8,[7716],""],[7689,1,[7717],""]]};
+const PTS={"mid":83,"end":83};
+const SLOTS={"mid":[7668,7718,7696,7687,7674,7672],"end":[7668,7718,7696,7687,7674,7672]};
+const ROT={"end":["<b>독 주입</b>을 준비될 때마다. 금세 초기화됨","<b>질주</b>를 2–3번 써서 무리를 지나가기. 지나간 자리가 폭발","<b>은신</b>으로 질주를 초기화. 세트 피해 보너스도 켜짐","다시 질주. 질주가 은신을 초기화하므로 이 순서를 반복","<b>복제된 그림자</b>를 준비될 때마다","<b>그림자 걸음</b>은 벽 너머로 이동할 때. <b>어둠의 장막</b> 유지","우두머리전: 대상을 관통하며 질주와 은신을 반복"]};
+const GEARS={mid:[["머리","이름 없는 자의 머리쓰개","Cowl of the Nameless","un",I_(2499146167),"재사용 대기시간 감소",["주입 기술 등급","민첩","최대 생명력"],"최대 생명력",["moni","kry"],"행운의 적중: 주입된 기술이 최대 40% 확률로 더 큰 폭발을 발동시켜 준 피해의 75%만큼 피해를 주고, 지속 효력 150%로 적중하는 적에게 주입 효과를 적용합니다 · 드롭: 도살자","","",1],
+["몸통","쇠약의 독소의 위상","Aspect of Debilitating Toxins","",U_('chest-2'),"민첩",["최대 생명력","방어도","보호막 생성량"],"최대 생명력",["yul","vex"],"피해 감소를 20–30% 획득하고, 중독된 적이 플레이어에게 주는 피해가 15% 감소합니다","최대 생명력 +6.5–8%","",1],
+["손","흉내낸 주입의 위상","Aspect of Imitated Imbuement","",U_('gloves'),"취약 피해 배수[x]",["지속 피해 배수[x]","독 피해 배수[x]","재사용 대기시간 감소"],"지속 피해",[],"복제된 그림자와 환영이 기술에 적용된 주입도 흉내냅니다. 주입 기술을 시전하면 9초 동안 비물리 피해가 40–60% 증가합니다","최대 생명력 +6.5–8%","",1],
+["다리","가려진 선물","Shrouded Gift","un",I_(1845380358),"민첩",["최대 생명력","방어도","독 저항"],"최대 생명력",["733033174","733033174"],"은폐를 획득할 때마다 은신도 획득합니다. 은폐 상태일 때와 은폐에서 벗어난 후 8초 동안 피해 감소가 30% 증가합니다 · 드롭: 증오의 사도","","",1],
+["발","대지격퇴자의 위상","Earthstriker's Aspect","",U_('boots'),"질주 등급",["민첩","최대 생명력","방어도"],"이동기 재사용 대기시간 감소",[],"무기를 교체할 때마다 제압 중첩을 1 획득합니다. 제압이 있는 동안 주는 피해가 15.5–20.5% 증가합니다","최대 생명력 +6.5–8%","",1],
+["주 장비","아시아라의 칸자르","Asheara's Khanjar","un",I_(2853628590),"지속 피해 배수[x]",["민첩","최대 생명력","무기 피해"],"지속 피해",["733033174"],"이 무기로 가한 공격이 적중하면 4초 동안 공격 속도가 5%, 피해가 16.7% 증가합니다. 최대치는 각각 15%, 50%입니다 · 드롭: 아스타로트","","",1],
+["목","결투사 위상","Duelist's Aspect","",U_('amulet-6'),"취약 피해 배수[x]",["지속 피해 배수[x]","독 피해 배수[x]","모든 기술 등급"],"재사용 대기시간 감소",["41568263"],"한손 무기를 사용하는 동안, 공격 시 무기 공격력이 4.5–6.5%씩, 최대 10번 증가합니다. 무기 교체 시 이 보너스를 잃습니다","보이지 않는 자들 세트 +1","",1],
+["반지 1","타락의 위상","Aspect of Corruption","",U_('ring-4'),"재사용 대기시간 감소",["취약 피해 배수[x]","지속 피해 배수[x]","독 피해 배수[x]"],"재사용 대기시간 감소",["2593128734"],"주입 기술의 효과가 40–60% 증가합니다","주문에 걸린 강철 세트 +1","",1],
+["반지 2","상승효과의 위상","Aspect of Synergy","",U_('ring-5'),"재사용 대기시간 감소",["취약 피해 배수[x]","지속 피해 배수[x]","독 피해 배수[x]"],"재사용 대기시간 감소",["373023882"],"날쌘 몸놀림 기술 사용 시 무작위 기만 기술의 재사용 대기시간이 5–7.5초 감소하고, 반대의 경우도 마찬가지입니다","보이지 않는 자들 세트 +1","",1],
+["보조 장비","에트나의 잃어버린 단검","Etna's Lost Dagger","my",I_(2853628615),"지속 피해 배수[x]",["주입 기술 등급","민첩","무기 피해"],"지속 피해",["733033174"],"2가지 유형의 비물리 피해를 주면 8초 동안 주입 기술의 지속 효력이 59–78%, 비물리 피해가 59–78% 증가합니다. 기본 기술에 주입할 수 있습니다 · 드롭: 증오의 사도","","",1],
+["원거리 무기","으스러뜨리는 위상","Crushing Aspect","",U_('2h-ranged'),"지속 피해 배수[x]",["민첩","모든 피해 배수[x]","최대 생명력"],"지속 피해",["733033174","733033174"],"보강 상태에서 주는 피해가 45–65% 증가합니다","독 피해 +7–10%[x]","",1]],end:[["머리","이름 없는 자의 머리쓰개","Cowl of the Nameless","my",I_(2499146167),"재사용 대기시간 감소",["주입 기술 등급","민첩","최대 생명력"],"최대 생명력 ★",["moni","kry"],"행운의 적중: 주입된 기술이 최대 40% 확률로 더 큰 폭발을 발동시켜 준 피해의 75%만큼 피해를 주고, 지속 효력 156–195%로 적중하는 적에게 주입 효과를 적용합니다 · 드롭: 도살자","",""],
+["몸통","쇠약의 독소의 위상","Aspect of Debilitating Toxins","",U_('chest-2'),"민첩",["최대 생명력","방어도","보호막 생성량"],"최대 생명력 ★",["yul","vex"],"피해 감소를 20–30% 획득하고, 중독된 적이 플레이어에게 주는 피해가 15% 감소합니다","최대 생명력 +6.5–8%",""],
+["손","흉내낸 주입의 위상","Aspect of Imitated Imbuement","",U_('gloves'),"취약 피해 배수[x]",["재사용 대기시간 감소","지속 피해 배수[x]","독 피해 배수[x]"],"지속 피해 ★",[],"복제된 그림자와 환영이 기술에 적용된 주입도 흉내냅니다. 주입 기술을 시전하면 9초 동안 비물리 피해가 40–60% 증가합니다","최대 생명력 +6.5–8%",""],
+["다리","가려진 선물","Shrouded Gift","my",I_(1845380358),"민첩",["최대 생명력","방어도","독 저항"],"최대 생명력 ★",["733033175","733033175"],"은폐를 획득할 때마다 은신도 획득합니다. 은폐 상태일 때와 은폐에서 벗어난 후 8초 동안 피해 감소가 33–39% 증가합니다 · 드롭: 증오의 사도","",""],
+["발","회복의 어스름의 위상","Aspect of Mending Obscurity","",U_('boots'),"질주 등급",["민첩","최대 생명력","방어도"],"이동기 재사용 대기시간 감소 ★",[],"은폐 상태로 돌입할 때 및 은폐 상태에서 매초 최대 생명력의 10.5–15%만큼 생명력을 회복합니다. 은폐 상태에서 벗어나면 최대 생명력의 7–10%만큼 보강됩니다","최대 생명력 +6.5–8%",""],
+["주 장비","아시아라의 칸자르","Asheara's Khanjar","my",I_(2853628590),"지속 피해 배수[x]",["민첩","최대 생명력","무기 피해"],"지속 피해 ★",["733033175"],"이 무기로 가한 공격이 적중하면 4초 동안 공격 속도가 4.6–6.5%, 피해가 15.2–21.7% 증가합니다. 최대치는 각각 13.7–19.5%, 45.5–65%입니다 · 드롭: 아스타로트","",""],
+["목","결투사 위상","Duelist's Aspect","",U_('amulet-6'),"취약 피해 배수[x]",["지속 피해 배수[x]","독 피해 배수[x]","모든 기술 등급"],"재사용 대기시간 감소 ★",["41568264"],"한손 무기를 사용하는 동안, 공격 시 무기 공격력이 4.5–6.5%씩, 최대 10번 증가합니다. 무기 교체 시 이 보너스를 잃습니다","보이지 않는 자들 세트 +1","대지격퇴자의 위상"],
+["반지 1","타락의 위상","Aspect of Corruption","",U_('ring-4'),"취약 피해 배수[x]",["재사용 대기시간 감소","지속 피해 배수[x]","독 피해 배수[x]"],"재사용 대기시간 감소 ★",["2593128735"],"주입 기술의 효과가 40–60% 증가합니다","주문에 걸린 강철 세트 +1",""],
+["반지 2","상승효과의 위상","Aspect of Synergy","",U_('ring-5'),"취약 피해 배수[x]",["재사용 대기시간 감소","지속 피해 배수[x]","독 피해 배수[x]"],"재사용 대기시간 감소 ★",["373023883"],"날쌘 몸놀림 기술 사용 시 무작위 기만 기술의 재사용 대기시간이 5–7.5초 감소하고, 반대의 경우도 마찬가지입니다","보이지 않는 자들 세트 +1",""],
+["보조 장비","에트나의 잃어버린 단검","Etna's Lost Dagger","my",I_(2853628615),"지속 피해 배수[x]",["주입 기술 등급","민첩","무기 피해"],"지속 피해 ★",["733033175"],"2가지 유형의 비물리 피해를 주면 8초 동안 주입 기술의 지속 효력이 59–78%, 비물리 피해가 59–78% 증가합니다. 기본 기술에 주입할 수 있습니다 · 드롭: 증오의 사도","",""],
+["원거리 무기","으스러뜨리는 위상","Crushing Aspect","",U_('2h-ranged'),"지속 피해 배수[x]",["민첩","모든 피해 배수[x]","최대 생명력"],"지속 피해 ★",["733033175","733033175"],"보강 상태에서 주는 피해가 45–65% 증가합니다","독 피해 +7–10%[x]",""]]};
+const EXT={mid:{},end:{4:[["발","대지격퇴자의 위상","Earthstriker's Aspect","",U_('boots'),"질주 등급",["민첩","최대 생명력","방어도"],"이동기 재사용 대기시간 감소 ★",[],"무기를 교체할 때마다 제압 중첩을 1 획득합니다. 제압이 있는 동안 주는 피해가 15.5–20.5% 증가합니다","최대 생명력 +6.5–8%","",,["대체품","생명력 회복이 넉넉할 때. 피해가 더 높음 (세부 옵션은 추천 아이템과 같게 표시)"]]]}};
+const SEE={"mid":["end"],"end":["mid"]};
+const XT={};
+const TALS={"mid":{"main":"s24","two":"s25","goal":[5,3],"cut":0,"s":["3708723295","전설 호라드림 문장","부적 5칸. 문장 옵션 “부적 칸 +1”로 6칸을 채움 · 문장 옵션: 독 피해 +7–10%[x]"],"c":[["795190146","주문에 걸린 강철의 베루","주입 기술 등급, 물리 저항"],["795190145","주문에 걸린 강철의 린타","주입 기술 등급, 냉기 저항"],["1884221861","보이지 않는 자들의 페르","날쌘 몸놀림 기술 등급, 화염 저항"],["795190144","주문에 걸린 강철의 믈로르","날쌘 몸놀림 기술 등급, 번개 저항"],["795190142","주문에 걸린 강철의 포바","날쌘 몸놀림 기술 등급, 암흑 저항"],["1332695357","운명의 주먹","고유 부적: 공격 시 무작위로 원래 피해의 1%~300%만큼 피해를 줍니다 · 주입 기술 등급, 냉기 저항"]],"tip":"상승효과의 위상이 핵심입니다. 질주의 재사용 대기시간이 위상 수치의 절반이 되도록 맞추세요. 최대 수치면 3.75초, 최소 수치면 2.5초입니다. 호라드림 장신구가 어느 세트로 나올지는 무작위라, 부적과 장신구를 합친 개수만 맞으면 됩니다."},"end":{"main":"s25","two":"s24","goal":[4,4],"cut":1,"s":["2547402034","다이아몬드 정신의 문장","Seal of the Diamond Mind · 세트 요구 개수 1 감소 · 문장 옵션: 독 피해 +7–10%[x], 주입 기술 등급 +2–3"],"c":[["795190146","주문에 걸린 강철의 베루","주입 기술 등급, 물리 저항"],["1332695357","운명의 주먹","고유 부적: 공격 시 무작위로 원래 피해의 1%~300%만큼 피해를 줍니다 · 주입 기술 등급, 냉기 저항"],["1884221861","보이지 않는 자들의 페르","날쌘 몸놀림 기술 등급, 화염 저항"],["795190144","주문에 걸린 강철의 믈로르","날쌘 몸놀림 기술 등급, 번개 저항"],["795190142","주문에 걸린 강철의 포바","날쌘 몸놀림 기술 등급, 암흑 저항"],["hellfire-torch","지옥불 횃불","보이지 않는 자들 세트 +1 옵션을 선택"]],"torch":"s25","tip":"다이아몬드 정신의 문장이 없으면 중반 영물 구성을 그대로 쓰세요. 위험을 감수하고 고단계를 밀 때는 운명의 주먹 부적 대신 피의 광기 우상을 쓸 수 있습니다. 지옥불 횃불이 없으면 그 칸에 보이지 않는 자들 부적을 하나 더 끼우세요. 세트가 그대로 유지됩니다."}};
+const FILL='',DEF="이동 기술 또는 주입 기술 등급 + 부족한 저항",MERC=[["raheir","라헤어 고용"],["raheir/ground-slam","지면 강타"],["raheir/raheirs-aegis","라헤어의 이지스"],["raheir/bastion","철벽"],["raheir/inspiration","고무"],["aldkin","앨드킨 증원"],["aldkin/field-of-languish","쇠약장"]];
+const id=x=>[x[1],x[3],x[8].filter(s=>QN[s]).join('+'),x[10]||''].join('|');
+const LB={mid:'중반 세팅',end:'엔드게임 세팅',push:'고단계 세팅'},LV={mid:0,end:1,push:2};
+function opts(i){const a=GEARS[V][i],r=[a];if(!a)return r;
+ SEE[V].forEach(o=>{const b=GEARS[o][i];if(!b||XT[V]?.[o]?.[i]===0||r.some(y=>id(y)===id(b)))return;const dn=LV[o]<LV[V],same=a[1]===b[1],w=XT[V]?.[o]?.[i];r.push(say(b,LB[o],w||(same&&a[3]!==b[3]?(dn?'같은 아이템의 신화가 아닌 고유 등급. 신화를 얻기 전까지':'같은 아이템의 신화 등급'):same&&(a[10]||'')!==(b[10]||'')?(dn?'호라드림 옵션이 없는 일반 전설. 호라드림을 얻기 전까지':'호라드림 옵션이 붙은 완성형'):same?'같은 아이템, 룬이 다름':dn?'상위 재료를 모으기 전까지':'재료가 모이면 교체')))});
+ (EXT[V]?.[i]||[]).forEach(x=>{if(!r.some(y=>id(y)===id(x)))r.push(x)});return r}
+const EK=i=>V+i,cur=i=>{const o=opts(i);return o[0]&&o.find(a=>id(a)===(done.eq||{})[EK(i)])||o[0]},two=()=>!!cur(5)[14];
+/* ---------- 상태 ---------- */
+let V='end',T='skill',SI=0,PI=null,GI=0,SEL=null,done={sk:[]};for(const v in VS)done[v]=0;
+try{Object.assign(done,JSON.parse(localStorage[KEY]||'{}'))}catch(e){}
+const save=()=>{try{localStorage[KEY]=JSON.stringify(done)}catch(e){}};
+const FOOT=()=>'<footer>배치·수치·아이콘 출처: '+FOOTSRC+'. 찍는 순서는 원본에 없어 이 페이지에서 정한 것입니다. Diablo IV © Blizzard Entertainment.</footer>';
+/* ---------- 확대·이동 지도 ---------- */
+function Map2(vp,el,W,H,max,far,kk){const m={s:1,x:0,y:0,moved:false,last:null};const mn=()=>Math.min(vp.clientWidth/W,(vp.clientHeight-76)/H)*.97;
+ m.size=(w,h)=>{W=w;H=h;el.style.width=W+'px';el.style.height=H+'px'};m.size(W,H);
+ vp.insertAdjacentHTML('beforeend','<div class="hint">휠·두 손가락: 확대 · 드래그: 이동</div><div class="zoom"><button aria-label="축소">−</button><input type="range" min="0" max="100" aria-label="확대 비율"><button aria-label="확대">+</button><button class="all">전체 보기</button></div>');
+ const [bo,bi,ba]=vp.querySelectorAll('.zoom button'),rg=vp.querySelector('.zoom input');
+ const ap=an=>{const w=vp.clientWidth,h=vp.clientHeight;m.x=Math.max(w/2-W*m.s,Math.min(w/2,m.x));m.y=Math.max(h/2-H*m.s,Math.min(h/2,m.y));el.classList.toggle('an',!!an);el.style.transform=`translate(${m.x}px,${m.y}px) scale(${m.s})`;el.style.setProperty('--k',Math.max(1,kk/m.s));el.classList.toggle('far',m.s<far);rg.value=100*Math.log(m.s/mn())/Math.log(max/mn())};
+ m.at=(cx,cy,s,an)=>{s=Math.max(mn(),Math.min(max,s));m.x=cx-(cx-m.x)*s/m.s;m.y=cy-(cy-m.y)*s/m.s;m.s=s;m.last=null;ap(an)};
+ m.fit=(a,b,c,d,an=true,lim=max)=>{const w=vp.clientWidth,h=vp.clientHeight-76;if(w<=0||h<=0)return;m.s=Math.max(mn(),Math.min(lim,w/(c-a),h/(d-b)));m.x=w/2-(a+c)/2*m.s;m.y=h/2+4-(b+d)/2*m.s;m.last=[a,b,c,d,lim];ap(an)};
+ m.all=()=>m.fit(0,0,W,H);
+ const mid=f=>m.at(vp.clientWidth/2,vp.clientHeight/2,m.s*f,true);bo.onclick=()=>mid(1/1.4);bi.onclick=()=>mid(1.4);ba.onclick=m.all;
+ rg.oninput=()=>m.at(vp.clientWidth/2,vp.clientHeight/2,mn()*Math.pow(max/mn(),rg.value/100));
+ const loc=e=>{const r=vp.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ vp.addEventListener('wheel',e=>{e.preventDefault();m.at(...loc(e),m.s*Math.exp(-Math.max(-120,Math.min(120,e.deltaY))*.0018))},{passive:false});
+ vp.addEventListener('dblclick',e=>{if(!e.target.closest('.zoom'))m.at(...loc(e),m.s*1.7,true)});
+ const pt=new window.Map;let sx,sy;
+ vp.addEventListener('pointerdown',e=>{if(e.target.closest('.zoom')||e.button)return;pt.set(e.pointerId,loc(e));if(pt.size===1){[sx,sy]=loc(e);m.moved=false}});
+ addEventListener('pointermove',e=>{if(!pt.has(e.pointerId))return;const p=loc(e),o=pt.get(e.pointerId);if(pt.size===2){const q=[...pt].find(z=>z[0]!==e.pointerId)[1],d0=Math.hypot(o[0]-q[0],o[1]-q[1]),d1=Math.hypot(p[0]-q[0],p[1]-q[1]);m.moved=true;m.x+=(p[0]-o[0])/2;m.y+=(p[1]-o[1])/2;m.at((p[0]+q[0])/2,(p[1]+q[1])/2,m.s*d1/(d0||1));pt.set(e.pointerId,p);return}
+  if(!m.moved&&Math.hypot(p[0]-sx,p[1]-sy)<6)return;m.moved=true;vp.classList.add('drag');m.x+=p[0]-o[0];m.y+=p[1]-o[1];m.last=null;pt.set(e.pointerId,p);ap()});
+ const up=e=>{pt.delete(e.pointerId);if(!pt.size)vp.classList.remove('drag')};addEventListener('pointerup',up);addEventListener('pointercancel',up);
+ vp.addEventListener('click',e=>{if(m.moved){e.stopPropagation();e.preventDefault();m.moved=false}},true);
+ vp.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const k={ArrowLeft:[80,0],ArrowRight:[-80,0],ArrowUp:[0,80],ArrowDown:[0,-80]}[e.key];if(k){m.x+=k[0];m.y+=k[1];m.last=null;ap();e.preventDefault()}else if(e.key==='+'||e.key==='=')mid(1.4);else if(e.key==='-')mid(1/1.4);else if(e.key==='0')m.all()});
+ m.re=()=>{if(m.last)m.fit(...m.last.slice(0,4),false,m.last[4]);else ap()};return m}
+/* ---------- 기술 ---------- */
+const ED=EG.split(' ').map(e=>e.split('-'));
+function tree(){const lit=new Set;ED.forEach(([a,b])=>{if(AL[a]&&b[0]==='j')lit.add(b);if(a[0]==='j'&&AL[b]&&N[b].t!=='S')lit.add(a)});let off='',onn='',hub='';
+ ED.forEach(([a,b])=>{const p=P[a],q=P[b],ja=a[0]==='j',jb=b[0]==='j',ha=a[0]==='h',hb=b[0]==='h';let d=`M${p.x} ${p.y}L${q.x} ${q.y}`;
+  if(ha&&hb){hub+=`<path d="${d}" stroke="#3b0505" stroke-width="22"/><path d="${d}" stroke="#b0121a" stroke-width="10"/>`;return}
+  if(ja){const dx=Math.abs(p.x-q.x),dy=Math.abs(p.y-q.y);d=dx>dy?`M${p.x} ${p.y}H${q.x}V${q.y}`:`M${p.x} ${p.y}V${q.y}H${q.x}`}else if(jb){const dx=Math.abs(p.x-q.x),dy=Math.abs(p.y-q.y);d=dx>dy?`M${p.x} ${p.y}H${q.x}V${q.y}`:`M${p.x} ${p.y}V${q.y}H${q.x}`}
+  if((ja&&lit.has(a)&&AL[b])||(jb&&AL[a])||((ha||hb)&&(AL[a]||AL[b])))onn+=`<path d="${d}"/>`;else off+=`<path d="${d}"/>`});
+ let h=`<img class="bg" alt="" draggable="false" src="${TR}skilltreebackgroundmiddle_rogue.png"><svg viewBox="0 0 1825 4507" fill="none" stroke-linejoin="round"><g>${hub}</g><g stroke="#4b4a4c" stroke-width="3">${off}</g><g stroke="#e0202c" stroke-width="5">${onn}</g></svg>`;
+ HB.forEach(b=>h+=`<div class="nd on" style="left:${b[1]-1631}px;top:${b[2]-126}px;width:200px;height:200px;background-image:url(${TR}${b[3]==='ultimate'?'skill_v2_extra':'skill_avail_glow'}.png)"><img alt="" src="${TR}gate_sigil_${b[3]}.png" width="110" height="110"></div>`);
+ Object.values(N).forEach(n=>{const w={S:120,U:80,T:50}[n.t],o=AL[n.i],f={S:'skill',U:'diamond',T:'talent'}[n.t]+(o?'_claim':'_avail');
+  h+=`<div class="nd ${n.t} ${o?'on':''}" data-s="${n.i}" style="left:${n.x}px;top:${n.y}px;width:${w}px;height:${w}px;background-image:url(${TR}${f}.png)"><img class="ic" alt="${n.n}" src="${si(n.i)}" width="${w/2}" height="${w/2}">${n.o?`<img class="ov" alt="" src="${TR}abcd_${n.o}.png">`:''}</div>`;
+  if(o)h+=`<div class="lb" style="left:${n.x}px;top:${n.y+w/2-2}px">${n.n}${n.t==='S'?`<em>${n.m?'선택':o+' / 15'}</em>`:''}</div>`});
+ PLAN.forEach((p,i)=>{const n=N[p[0]];h+=`<div class="no" data-p="${p[0]}" style="left:${n.x-50}px;top:${n.y-50}px">${i+1}</div>`});if(MECH.length)h+=`<div class="lb" style="left:${(N[MECH[0][0]].x+N[MECH.at(-1)[0]].x)/2}px;top:${N[MECH[0][0]].y-112}px"><em>${MECHT}</em></div>`;$('#si').innerHTML=h}
+function skill(move){const p=PLAN[SI],n=N[p[0]],ok=i=>done.sk.includes(i);
+ $('#sp').innerHTML=`<div class="box"><div class="dim">${SI+1}번째 기술 · 전체 ${PLAN.length}개</div><div class="big"><img alt="" src="${si(p[0])}"><div><h3>${n.n}</h3><div class="rank">${n.m?'전문화':p[1]+' / 15'}</div></div></div><p>${DS[p[0]]||''}</p>${p[2].length?`<h2>함께 찍을 강화 ${p[2].length}개</h2>${p[3]?`<p class="warn2">${p[3]}</p>`:''}`:`<h2>강화는 찍지 않음</h2><p>${p[3]||''}</p>`}${p[2].map(u=>`<div class="up ${N[u].t}"><img alt="" src="${si(u)}"><div><b>${N[u].n}</b><div>${DS[u]||''}</div></div></div>`).join('')}<button class="go" id="sgo">${ok(p[0])?'다음 기술 보기 ▶':'찍었음 · 다음 기술 ▶'}</button>${ok(p[0])?'<div class="row2"><button id="sun">완료 표시 취소</button></div>':''}</div>
+ <h2>전체 기술 <span class="gold" style="float:right">${PTS[V]} 포인트</span></h2>${PLAN.map((q,i)=>`<button class="li ${i===SI?'cur':''} ${ok(q[0])?'ok':''}" data-i="${i}"><span class="n">${ok(q[0])?'✓':i+1}</span><img alt="" src="${si(q[0])}"><b>${N[q[0]].n}</b><span class="p">${q[1]}</span></button>`).join('')}
+ <h2 style="margin-top:18px">기술 막대 배치</h2><div class="bar">${SLOTS[V].map((s,i)=>`<div><img alt="${N[s].n}" src="${si(s)}">${KEYS[i]}</div>`).join('')}</div>${MECH.length?`<h2 style="margin-top:18px">${MECHT}</h2>${MECH.map(m=>`<div class="up ${N[m[0]].t}"><img alt="" src="${si(m[0])}"><div><b>${N[m[0]].n}</b><div>${DS[m[0]]||''}</div></div></div>`).join('')}`:''}<h2 style="margin-top:18px">조작 순서</h2><ul class="todo">${(ROT[V]||ROT.end).map(t=>`<li>${t}</li>`).join('')}</ul><p class="dim">70레벨 이후 완성 빌드 기준입니다. 숫자는 장비 보너스를 뺀 투자 포인트입니다.</p>${FOOT()}`;
+ $('#sgo').onclick=()=>{if(!ok(p[0]))done.sk.push(p[0]);save();SI=(SI+1)%PLAN.length;skill(true);$('#sp').scrollTop=0};if($('#sun'))$('#sun').onclick=()=>{done.sk=done.sk.filter(x=>x!==p[0]);save();skill()};
+ $$('#sp .li').forEach(e=>e.onclick=()=>{SI=+e.dataset.i;skill(true);$('#sp').scrollTop=0});$$('.no[data-p]').forEach(e=>e.classList.toggle('ok',ok(+e.dataset.p)));
+ if(move){const ns=[n,...p[2].map(u=>N[u])],xs=ns.map(a=>a.x),ys=ns.map(a=>a.y);SM.fit(Math.min(...xs)-100,Math.min(...ys)-60,Math.max(...xs)+100,Math.max(...ys)+90,true,2.4)}}
+/* ---------- 정복자 ---------- */
+const on=(v,b,x,y)=>!!ON[v][b][y]?.[x]&&TY[b][y][x]!=='.';
+function order(v){const all=new Set,find=(b,c)=>[...all].filter(k=>{const[x,y]=k.slice(2).split(',');return k[0]==b&&TY[b][y][x].toUpperCase()===c});
+ TY.forEach((g,b)=>g.forEach((r,y)=>[...r].forEach((c,x)=>on(v,b,x,y)&&all.add(b+':'+x+','+y))));
+ const nb=k=>{const[b,p]=k.split(':'),[x,y]=p.split(',').map(Number),o=[[x,y-1],[x-1,y],[x+1,y],[x,y+1]].map(q=>b+':'+q).filter(q=>all.has(q));if(LINK[k]&&all.has(LINK[k]))o.push(LINK[k]);return o};
+ const got=new Set(['0:10,14']),seq=[],st=[];
+ const reach=ts=>{const g=new Set(ts.filter(t=>!got.has(t)));if(!g.size)return false;const pre=new Map,q=[...got];q.forEach(k=>pre.set(k,null));while(q.length){const k=q.shift();if(g.has(k)){const p=[];let c=k;while(c&&!got.has(c)){p.unshift(c);c=pre.get(c)}p.forEach(z=>{got.add(z);if(!FREE.has(z))seq.push(z)});return true}for(const n of nb(k))if(!pre.has(n)){pre.set(n,k);q.push(n)}}return false};
+ const stage=(t,b,ts,rep)=>{const a=seq.length;if(rep)while(reach(ts));else reach(ts);if(seq.length>a)st.push({t,b,a,z:seq.length,goals:ts.filter(k=>seq.indexOf(k)>=a)})};
+ for(let b=0;b<5;b++){stage('K',b,find(b,'K'));stage('L',b,find(b,'L'))}for(let b=0;b<5;b++)stage('R',b,find(b,'R'),1);for(let b=0;b<5;b++)stage('E',b,[...all].filter(k=>k[0]==b),1);
+ return{seq,st,miss:[...all].filter(k=>!got.has(k))}}
+const ORD={};for(const v in VS){layout(v);ORD[v]=order(v)}
+const xy=k=>{const[x,y]=k.slice(2).split(',').map(Number),b=BD[k[0]];return[(b.px-OX)*756+x*36,(b.py-OY)*756+y*36]};
+const stName=s=>s.t==='K'?`문양 홈 · ${BD[s.b].g}`:s.t==='L'?`전설 노드 · ${BD[s.b].n}`:s.t==='R'?`희귀 노드 ${s.goals.length}개`:'남은 노드 채우기';
+const stIc=s=>s.t==='K'?R+'glyphs/'+BD[s.b].gi+'.webp':X+{L:'3173514108',R:'65907627',E:'3540327626'}[s.t]+'.webp';
+function boards(){const nm=new Map(ORD[V].seq.map((k,i)=>[k,i+1]));$('#pi').innerHTML=BD.map((B,b)=>{let h=`<div class="blab">${b+1}. ${B.n}<span class="nf"> 보드 · ${B.g}</span>${b?` · 회전 ${B.r}`:''}</div>`;
+ TY[b].forEach((row,y)=>[...row].forEach((c,x)=>{if(c==='.')return;const k=b+':'+x+','+y,o=on(V,b,x,y),U=c.toUpperCase(),t=o||U==='S'||U==='L'?U:U.toLowerCase(),[f,s]=FR[t],d=(36-s)/2,num=nm.get(k);
+ const I=(u,l,tp,w,hh,cl)=>`<img class="${cl||''}" alt="" draggable="false" src="${u}" style="left:${l}px;top:${tp}px;width:${w}px;height:${hh}px">`;
+ let z=I(X+'3242671137.webp',0,0,36,36)+I(X+f+'.webp',d,d,s,s,'fr');if(t==='N')z+=I(X+'3235120464.webp',3.6,3.6,28.8,28.8);
+ if(U==='K')z+=(o?I(X+'4131664009.webp',0,0,36,36):'')+I(R+'glyphs/'+B.gi+'.webp',5,5,26,26);else{const w=U==='G'?22.2:16.5,q=(36-w)/2;z+=I(icon(IC[b][y][x]),q,q,w,w,'sy')}
+ if(o){if(on(V,b,x-1,y))z+=I(X+'2011997096.webp',-5.8,16,11.6,4.3,'cn');if(on(V,b,x+1,y))z+=I(X+'2011997096.webp',30.2,16,11.6,4.3,'cn');if(on(V,b,x,y-1))z+=I(X+'680386847.webp',15.7,-5.8,4.3,11.6,'cn');if(on(V,b,x,y+1))z+=I(X+'680386847.webp',15.7,30.2,4.3,11.6,'cn')}
+ if(num)z+=`<span class="q">${num}</span>`;h+=`<button class="pn ${o?'on':''}" data-k="${k}" data-n="${num||''}" tabindex="-1" aria-label="${info(k)[0]}" style="left:${x*36}px;top:${y*36}px">${z}</button>`}));
+ return`<div class="bd" style="left:${(B.px-OX)*756}px;top:${(B.py-OY)*756}px">${h}</div>`}).join('');
+ $$('.pn').forEach(e=>e.onclick=()=>{SEL=e.dataset.k;para();const q=e.getBoundingClientRect();showTip(e,q.right,q.bottom)})}
+function para(move){const O=ORD[V],S=O.st,dn=done[V];if(PI==null||PI>=S.length)PI=Math.max(0,S.findIndex(s=>s.z>dn));const s=S[PI],goal=new Set(s.goals);
+ $$('.pn').forEach(e=>{const n=+e.dataset.n,c=e.classList;c.toggle('ok',!!n&&n<=dn);c.toggle('cur',!!n&&n>s.a&&n<=s.z);c.toggle('goal',goal.has(e.dataset.k)&&s.t!=='E');c.toggle('sel',e.dataset.k===SEL)});
+ const part=O.seq.slice(s.a,s.z),todo=[];
+ for(let b=1;b<5;b++){const i=O.seq.findIndex(k=>k[0]==b);if(i>=s.a&&i<s.z)todo.push(`<b>${BD[b].n}</b> 보드를 ${BD[b].rot}, 회전 <b>${BD[b].r}</b>`)}
+ todo.push(`노란색 <b>${s.a+1}번</b>부터 <b>${s.z}번</b>까지 이어서 찍기`);if(s.t==='K')todo.push(`문양 홈에 <b>${BD[s.b].g}</b> 문양 장착`);
+ let sel='';if(SEL){const i=info(SEL),e=$(`.pn[data-k="${SEL}"]`),n=+e.dataset.n;sel=`<div class="box"><div class="dim">선택한 노드 · ${i[2]}${n?` · ${n}번`:e.classList.contains('on')?' · 포인트 불필요':' · 찍지 않음'}</div><h3>${i[0]}</h3><div>${i[1]}</div>${n?'<div class="row2"><button id="pset">여기까지 찍었음으로 표시</button></div>':''}</div>`}
+ const all=dn>=O.seq.length;
+ $('#pp').innerHTML=`<div class="box"><div class="dim">${PI+1}단계 / ${S.length}단계 · ${BD[s.b].n} 보드</div><div class="big" style="margin-top:4px"><img alt="" src="${stIc(s)}"><div><h3>${stName(s)}</h3><div class="rank">${s.z-s.a} 포인트</div></div></div>${s.t==='L'||s.t==='K'?`<p>${info(s.goals[0])[1]}</p>`:''}<ul class="todo">${todo.map(t=>`<li>${t}</li>`).join('')}</ul><button class="go" id="pgo">${dn>=s.z?'다음 단계 보기 ▶':'이 단계 완료 ▶'}</button><div class="row2">${dn?'<button id="pun">이 단계 전으로 되돌리기</button>':'<span></span>'}<button id="pnum">${done.nn?'번호 보이기':'번호 숨기기'}</button></div></div>${sel}
+ <h2>진행 <span class="gold" style="float:right">${dn} / ${O.seq.length}</span></h2><div class="prog"><i style="width:${100*dn/O.seq.length}%"></i></div>${all?'<p class="gold">모두 찍었습니다.</p>':''}
+ ${S.map((q,i)=>`<button class="li ${i===PI?'cur':''} ${dn>=q.z?'ok':''}" data-i="${i}"><span class="n">${dn>=q.z?'✓':i+1}</span><img alt="" src="${stIc(q)}"><span><b>${stName(q)}</b><br><span class="dim">${BD[q.b].n} 보드</span></span><span class="p">${q.z-q.a}</span></button>`).join('')}${FOOT()}`;
+ $('#pgo').onclick=()=>{done[V]=Math.max(dn,s.z);save();SEL=null;PI=Math.min(PI+1,S.length-1);para(true);$('#pp').scrollTop=0};
+ $('#pi').classList.toggle('nonum',!!done.nn);$('#pnum').onclick=()=>{done.nn=!done.nn;save();para()};if($('#pun'))$('#pun').onclick=()=>{done[V]=Math.min(dn,s.a);save();para()};if($('#pset'))$('#pset').onclick=()=>{done[V]=+$(`.pn[data-k="${SEL}"]`).dataset.n;PI=null;save();para()};
+ $$('#pp .li').forEach(e=>e.onclick=()=>{PI=+e.dataset.i;SEL=null;para(true);$('#pp').scrollTop=0});
+ if(move){const c=part.map(xy),xs=c.map(a=>a[0]),ys=c.map(a=>a[1]);PM.fit(Math.min(...xs)-50,Math.min(...ys)-40,Math.max(...xs)+86,Math.max(...ys)+76,true,2.2)}}
+/* ---------- 장비 ---------- */
+const pic=a=>`<span class="ico"><img class="f" alt="" src="${X}3647096516.webp"><span class="tint"></span><img class="i" alt="" src="${a[4]}"><span class="so">${a[8].map(s=>`<img alt="" src="${GN[s]?G(s):Q(s)}">`).join('')}</span></span>`;
+const ROW=[1,2,3,4,5,6,2,3,4,6,5],RC=i=>i>5&&![].includes(i);
+function gear(){if(GI===9&&two())GI=5;const O=opts(GI),a=cur(GI),g=ROW.map((_,i)=>cur(i));$('#doll').innerHTML=g.map((a,i)=>i===9&&two()?`<div class="sl R off" style="grid-column:3;grid-row:6"><span><span class="dim">보조 장비</span><b>비워 둠</b><span class="dim">양손 무기는 보조 장비와 함께 쓸 수 없음</span></span></div>`:`<button class="sl ${RC(i)?'R':''} ${a[3]} ${i===GI?'cur':''}" data-i="${i}" style="grid-column:${RC(i)?3:1};grid-row:${ROW[i]}">${pic(a)}<span><span class="dim">${a[0]}${opts(i).length>1?` · 후보 ${opts(i).length}개`:''}${id(a)!==id(opts(i)[0])&&a[13]?' <em>대체</em>':''}</span><b>${a[1]}</b><span class="st">${a[12]===2?'':'★ '}${a[5]}</span></span></button>`).join('');
+ $$('.sl[data-i]').forEach(e=>e.onclick=()=>{GI=+e.dataset.i;gear();if(innerWidth<=760)$('#gp').scrollIntoView({behavior:'smooth'})});
+ $('#gp').innerHTML=`<div class="box alt"><h2>${a[0]} 아이템 선택</h2>${O.length>1?O.map((o,i)=>`<button class="ao ${o[3]} ${id(o)===id(a)?'cur':''}" data-i="${i}" aria-pressed="${id(o)===id(a)}">${pic(o)}<span><i>${i?o[13][0]:'추천'}</i><b>${o[1]}</b><span class="dim">${i?o[13][1]:VS[V]+' 기준 추천 아이템'}</span></span></button>`).join(''):'<div class="dim">원본 가이드가 이 부위의 대체품을 안내하지 않습니다.</div>'}${talNote()}</div><div class="box"><div class="it ${a[3]}"><div class="big" style="padding-top:12px">${pic(a)}<div><div class="dim">${a[0]} · ${a[3]==='my'?'신화 고유':a[3]==='un'?'고유':'전설'}</div><h3>${a[1]}</h3><div class="dim">${a[2]}</div></div></div><ul>${a[12]===2?`<li data-i="◆">${a[5]}</li>`:`<li class="g" data-i="★">${a[5]} <span class="dim">${a[12]?'명품화':'상급 + 명품화'}</span></li>`}${a[6].map(s=>`<li data-i="◆">${s}</li>`).join('')}${a[7]?`<li class="t" data-i="⚒">${a[7]} <span class="dim">담금질</span></li>`:''}${a[10]?`<li class="h" data-i="◈">${a[10]} <span class="dim">호라드림</span></li>`:''}${a[11]?`<li class="a" data-i="⟳">${a[11]} <span class="dim">변환</span></li>`:''}</ul>${a[8].length?`<div class="sock">${a[8].map(s=>`<img alt="" src="${GN[s]?G(s):Q(s)}"><span>${GN[s]||QN[s]}</span>`).join('')}</div>`:''}<h2>효과</h2><div>${a[9]}</div></div></div><p class="dim">왼쪽에서 부위를 누르면 상세 옵션이 나옵니다. ★가 가장 먼저 맞출 옵션입니다.</p>${FOOT()}`;$$('.ao').forEach(e=>e.onclick=()=>{const o=O[+e.dataset.i];done.eq={...done.eq,[EK(GI)]:o===O[0]?undefined:id(o)};save();const t=$('#gp').scrollTop;gear();$('#gp').scrollTop=t})}
+/* ---------- 장비에 맞춘 부적 자동 구성 ---------- */
+const nn_=['포바','페르','믈로르','린타','베루'],pcs=n=>nn_.map((k,i)=>[String(n+i),k]);
+const SETS={s21:{n:"찌푸린 눈",f:"닐푸르의 찌푸린 눈",p:pcs(557490374),d:{"2":"명사수 기본 기술 시전 시, 복수 중첩을 1 획득하여 이동 속도가 3% 증가하고 명사수 기술로 주는 피해가 15% 증가합니다. 복수는 최대 5번 중첩되고 8초마다 중첩을 1 잃습니다","3":"복수가 있는 동안, 2초마다 어둠의 장막 그림자 1개를 획득합니다. 그림자가 1개 이상일 때 30%의 피해 감소를 획득하고 그림자를 잃을 때 근거리에 있는 적을 밀쳐냅니다","5":"복수가 있는 동안, 명사수 기술이 주는 피해가 200% 증가하고 대상으로 지정한 적에게 명사수 기술을 시전할 때마다 마지막으로 사용한 명사수 기본 기술이 3번 발동됩니다"}},s22:{n:"흐릿해지는 칼날",f:"흐릿해지는 칼날의 법도",p:pcs(4150304586),d:{"2":"암살 기술이 주는 피해가 60% 증가합니다. 암살 기술로 적을 뒤에서 찌르면 10% 증가한 극대화 피해를 줍니다","3":"날쌘 몸놀림 기술이 8초 동안 30%의 피해 감소를 부여하고 주위 적의 소형 투사체를 4초 동안 80% 감속시킵니다","5":"적을 뒤에서 찌르거나 적에게 극대화 피해를 준 후에, 감각이 예민해져 모든 암살 명중이 뒤에서 찌른 것으로 간주되고 4초 동안 시전 속도가 40% 증가하고 공격력이 250% 증가합니다. 암살 기술로 적의 뒤를 찌르면 10% 확률로 다음 날쌘 몸놀림 기술이 비용 소모 없이 시전되며, 최대 3회까지 누적됩니다"}},s23:{n:"응용 연금술",f:"응용 연금술",p:pcs(3033814294),d:{"2":"수류탄 및 덫 기술이 주는 피해가 60% 증가합니다. 수류탄 또는 덫 기술 시전 시 수류탄 및 덫 기술들의 진행 중인 재사용 대기시간이 1초 감소합니다","3":"최근 12초 내에 시전한 수류탄 또는 덫 기술 하나당 피해 감소를 5%씩, 최대 30%까지 획득합니다","5":"수류탄 또는 덫 기술 시전 시 폭발하는 섬광 수류탄 더미가 발동됩니다. 섬광 수류탄은 총 9,041의 물리 피해를 주고 적들을 1.00초 동안 기절시킵니다. 이 섬광 수류탄에 명중당한 적들이 플레이어의 수류탄 및 덫 기술로 받는 피해가 6초 동안 250% 증가합니다"}},s24:{n:"주문에 걸린 강철",f:"주문에 걸린 강철",p:pcs(795190142),d:{"2":"행운의 적중: 주입된 기술이 최대 50% 확률로 내면의 시야를 활성화합니다. 내면의 시야가 활성화된 동안, 주입 가능 기술에 기본적으로 암흑 주입이 적용됩니다. 주입된 기술이 주는 피해가 60% 증가합니다","3":"최대 생명력이 40% 증가하고 1초마다 최대 생명력의 10%를 회복합니다","5":"주입이 모든 업그레이드를 비용 없이 획득하고, 지속 효력이 200% 증가하며, 활성화된 동안 행운의 적중 확률을 50% 부여합니다. 내면의 시야가 활성화된 동안, 주입 가능 기술들이 모든 주입을 적용합니다"}},s25:{n:"보이지 않는 자들",f:"보이지 않는 자들의 유산",p:pcs(1884221860),d:{"2":"은폐 상태에 들어가면 궁극기의 진행 중인 재사용 대기시간이 6초 감소하고 은폐 상태에서 벗어나면 공격력이 6초 동안 60% 증가합니다","3":"궁극기 사용 시 은신의 재사용 대기시간이 초기화됩니다. 은신이 모든 업그레이드 비용 없이 획득하고, 활성화된 동안에는 피해 감소를 60%, 그 후 6초 동안에는 30% 부여합니다","5":"영구적인 복제된 그림자를 획득합니다. 그림자는 죽음의 덫과 화살비도 시전할 수 있습니다. 은폐 상태에서 벗어나면 공격력이 250% 추가로 증가합니다"}}};
+function talis(rec){const t=TALS[V],M=t.main,two=t.two,cut=t.cut,G=ROW.map((_,i)=>rec?opts(i)[0]:cur(i)),c=t.c.map(x=>[...x]),swaps=[];
+ const isT=x=>x[1]==='지옥불 횃불',is=(x,k)=>!isT(x)&&x[1].startsWith(SETS[k].n+'의 '),gr=(k,ii)=>ii.filter(i=>(G[i][10]||'').startsWith(SETS[k].n+' 세트')).length;
+ const parts=k=>({부적:c.filter(x=>is(x,k)).length,횃불:k===(t.torch||M)&&c.some(isT)?1:0,목걸이:gr(k,[6]),반지:gr(k,[7,8])}),cnt=k=>Object.values(parts(k)).reduce((a,b)=>a+b,0);
+ const goal={[M]:t.goal[0],[two]:t.goal[1]},put=(i,x)=>{swaps.push([i,c[i][1],x[1]]);c[i]=x},piece=k=>{const q=SETS[k].p.find(p=>!c.some(x=>x[0]===p[0]))||SETS[k].p[0];return[q[0],SETS[k].n+'의 '+q[1]]};
+ const from=(k,o)=>{let i=-1;if(o&&cnt(o)>goal[o])i=c.findLastIndex(x=>o&&is(x,o));if(i<0&&(t.fill||FILL))i=c.findIndex(x=>x[1]===(t.fill||FILL));if(i<0&&k===M&&o)i=c.findLastIndex(x=>is(x,o));return i};
+ const RU=t.rule||(t.mant?[1,'회색의 어깨걸이','갈라진 밤',['1332695357','회색의 어깨걸이','고유 부적: 결의를 최대 16까지 소모하고 거한 기술 피해 증가']]:0);
+ if(!rec){if(RU&&G[RU[0]][1]!==RU[1])put(c.findIndex(x=>x[1]===RU[2]),RU[3]);
+  for(const[k,o]of(two?[[M,two],[two,M]]:[[M,null]]))while(cnt(k)<goal[k]){const i=from(k,o);if(i<0)break;put(i,piece(k))}}
+ const tier=k=>{const e=cnt(k)+(cnt(k)?cut:0);return e>=5?5:e>=3?3:e>=2?2:0};
+ return{s:t.s,c,swaps,tip:t.tip,sets:[M,two].filter(Boolean).map(k=>({k,n:SETS[k].f,t:tier(k),cut,txt:!cnt(k)?'착용한 조각 없음':Object.entries(parts(k)).filter(x=>x[1]).map(x=>x.join(' ')).join(' + ')+' = '+cnt(k)}))}}
+function talNote(){const a=talis(),r=talis(true),d=a.sets.map((s,i)=>s.t<r.sets[i].t?`<b>${s.n}</b>은 ${r.sets[i].t}세트에서 ${s.t?s.t+'세트로 내려갑니다':'꺼집니다'}.`:'').filter(Boolean);
+ return a.swaps.length||d.length?`<p class="warn2">${a.swaps.map(w=>`선택한 장비에 맞춰 부적을 바꿨습니다: ${w[1]} → <b>${w[2]}</b> (${w[0]+1}번 칸)`).concat(d).join('<br>')}</p>`:''}
+/* ---------- 영물 ---------- */
+function tal(){const t=talis(),chg=new Set(t.swaps.map(w=>w[0])),pu=c=>!/의 (포바|페르|믈로르|린타|베루)$/.test(c[1]);$('#talimg').innerHTML=`<span style="left:50%;top:50%;width:23.7%"><img alt="" src="${X}3168201781.webp"><img class="c" alt="${t.s[1]}" src="${R}talismans/seals/${t.s[0]}.webp"></span>`+t.c.map((c,i)=>`<span style="left:${CP[i][0]}%;top:${CP[i][1]}%;width:21.6%"><img alt="" src="${X}693456443.webp"><img class="c" alt="${c[1]}" src="${C(c[0])}"><span class="no">${i+1}</span></span>`).join('');
+ const set=(n,k,d)=>`<div class="up" style="grid-template-columns:1fr"><div><span class="gr">${n}</span><div>${k}</div><div class="dim">${d}</div></div></div>`;
+ $('#tp').innerHTML=`<div class="box"><h2>끼울 영물</h2>${talNote()}<div class="ti"><span class="n">◎</span><img alt="" src="${R}talismans/seals/${t.s[0]}.webp"><div><span class="pu">${t.s[1]}</span><div class="dim">${t.s[2]}</div></div></div>${t.c.map((c,i)=>`<div class="ti"><span class="n">${i+1}</span><img alt="" src="${C(c[0])}"><div><span class="${pu(c)?'pu':'gr'}">${c[1]}</span><div class="dim">${chg.has(i)?'<b class="new">장비에 맞춰 변경</b> · ':''}${c[2]||DEF}</div></div></div>`).join('')}</div><div class="box"><h2>완성되는 세트</h2>${t.sets.map(x=>set(x.n+(x.t?' '+x.t+'세트':' 꺼짐'),x.txt+(x.cut?' (문장 효과로 필요 개수 1 감소)':''),[2,3,5].filter(n=>n<=x.t).map(n=>`<b>${n}세트</b> ${SETS[x.k].d[n]}`).join('<br>'))).join('')}${t.tip?`<p class="dim">${t.tip}</p>`:''}</div><div class="box"><h2>용병</h2><div class="merc">${(Array.isArray(MERC[0])?MERC:[['raheir','라헤어 고용'],['raheir/ground-slam','지면 강타'],['raheir/raheirs-aegis','라헤어의 이지스'],['raheir/bastion','철벽'],['raheir/inspiration','고무'],['aldkin','앨드킨 증원'],['aldkin/field-of-languish','쇠약장'],MERC]).map(m=>`<div><img alt="" src="${R}${m[0].includes('/')&&/^(skills|merc)/.test(m[0])?m[0]:'mercenaries/'+m[0]}.webp">${m[1]}</div>`).join('')}</div>${typeof MNOTE==='string'?`<p class="dim">${MNOTE}</p>`:''}</div>${FOOT()}`}
+/* ---------- 공통 ---------- */
+const tip=$('#tip');function showTip(a,x,y){
+ if(a.dataset.k){const i=info(a.dataset.k),n=a.dataset.n;tip.className={'희귀 노드':'R','전설 노드':'L','마법 노드':'M'}[i[2]]||'';tip.innerHTML=`<i>${i[2]}${n?' · '+n+'번':a.classList.contains('on')?' · 포인트 불필요':' · 찍지 않음'}</i><b>${i[0]}</b>${i[1]}`}else{const s=N[a.dataset.s],o=AL[s.i];tip.className=o?'R':'';tip.innerHTML=`<i>${o?(s.m?'선택':s.t==='S'?o+' / 15':'찍기'):'찍지 않음'}</i><b>${s.n}</b>${DS[s.i]||''}`}
+ tip.style.display='block';const r=tip.getBoundingClientRect();tip.style.left=Math.max(4,Math.min(x+18,innerWidth-r.width-8))+'px';tip.style.top=Math.max(4,Math.min(y+18,innerHeight-r.height-8))+'px'}
+document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'){if(e.buttons)tip.style.display='none';return}const a=!e.buttons&&e.target.closest?.('.pn,[data-s]');if(a)showTip(a,e.clientX,e.clientY);else tip.style.display='none'});
+addEventListener('error',e=>{if(e.target.tagName==='IMG')$('#warn').style.display='block'},true);
+const SM=Map2($('#sm'),$('#si'),1825,4507,3,.38,.62),PM=Map2($('#pm'),$('#pi'),MW,MH,4,.7,.8);let bv=null;
+let pv=null;
+function show(){if(pv!==V){pv=V;layout(V);SI=0;PLAN=PLANS[V];AL={};PLAN.forEach(p=>{AL[p[0]]=p[1];p[2].forEach(u=>AL[u]=1)});(MV[V]||[]).forEach((m,i)=>{MECH[i]=m;N[m[0]].n=m[4];N[m[0]].ic=m[5];DS[m[0]]=m[6]});MECH.forEach(m=>AL[m[0]]=1);tree()}
+ $$('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===T));['skill','para','gear','tal'].forEach(s=>$('#'+s).hidden=s!==T);$$('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===V));tip.style.display='none';
+ if(T==='skill')skill(true);if(T==='para'){if(bv!==V){bv=V;PI=null;SEL=null;PM.size(MW,MH);boards()}para(true)}if(T==='gear')gear();if(T==='tal')tal()}
+$$('nav button').forEach(b=>b.onclick=()=>{T=b.dataset.t;show()});$$('[data-v]').forEach(b=>b.onclick=()=>{V=b.dataset.v;show()});
+addEventListener('resize',()=>{if(T==='skill')SM.re();if(T==='para')PM.re()});show();
+</script></body></html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>디아블로 IV 빌드 – 시즌 16</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap">
+<style>
+:root{--gold:#d8b878;--txt:#e0ddd5;--dim:#a39c8d;--line:#3a332a;--se:"Noto Serif KR","Malgun Gothic",serif;--fr:url(https://d4guides.gg/assets/img/ui/explorer/4181610945.webp)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:#080707 url(https://d4guides.gg/assets/img/ui/explorer/bg-1447773.webp) center/cover fixed;color:var(--txt);font:15px/1.5 "Malgun Gothic","Noto Sans KR",sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;text-align:left}
+:focus-visible{outline:2px solid #ffd98a;outline-offset:2px}
+/* 목록 */
+#home{max-width:1240px;margin:auto;padding:22px 20px 40px}
+h1{font:700 26px/1.3 var(--se);color:#f0dcb4;margin:0 0 16px}h1 small{font:14px/1.5 "Malgun Gothic",sans-serif;color:var(--dim);margin-left:10px}
+h2{font:700 21px/1.4 var(--se);color:var(--gold);margin:26px 0 12px}
+.cls{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+.cl{position:relative;aspect-ratio:3/4;border:1px solid #4a3a26;background:#0b0908 center/cover;overflow:hidden}
+.cl span{position:absolute;inset:auto 0 0;padding:26px 6px 9px;text-align:center;font:700 16px/1.3 var(--se);color:#fff;background:linear-gradient(transparent,#000d 55%)}
+.cl em{display:block;font:12px/1.4 "Malgun Gothic",sans-serif;color:#cfc6b2}
+.cl:disabled{cursor:default;filter:grayscale(.85) brightness(.6)}
+.cl[aria-pressed=true]{border-color:#ffd15c;box-shadow:0 0 0 2px #ffd15c,0 0 18px #c0121c}
+.bl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,560px),1fr));gap:12px}
+.b{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:16px;align-items:center;width:100%;border:9px solid transparent;border-image:var(--fr) 28 fill/10px;padding:12px;box-shadow:inset 0 0 0 400px #0b0908a6}
+.b:hover{box-shadow:inset 0 0 0 400px #3a0c0ca6}.b>img{width:84px;height:84px;border:1px solid #7a6233}
+.b b{display:block;font:700 20px/1.3 var(--se);color:#fff}.b .en{color:var(--dim);font-size:13px}.b .d{margin-top:4px}.b .last{color:#8fc7ff;font-size:13px}
+.it{display:flex;gap:6px;margin-top:8px}.it img{width:34px;height:48px;object-fit:contain;background:linear-gradient(170deg,#7d5a28,#2a1e0d);border:1px solid #7a6233;padding:2px}
+.rt{display:grid;gap:5px;font-size:13px;color:var(--dim);text-align:right}.rt i{display:inline-block;width:26px;margin-left:7px;text-align:center;font:700 15px/24px Georgia,serif;color:#fff;background:#3b3733}
+.rt .S{background:#a3161c}.rt .A{background:#9a5a12}.rt .B{background:#5d6b22}
+.b .sk img{width:36px;height:36px;padding:0;background:none}
+.hd{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;margin:26px 0 12px}.hd h2{margin:0}.md{display:flex;border:1px solid #6b5530}.md button{min-height:44px;padding:8px 18px;color:var(--dim);font-weight:700}.md button+button{border-left:1px solid #6b5530}.md button:hover{color:#fff}.md button[aria-pressed=true]{background:#6e1010;color:#fff}
+.rt .C{background:#4a4440}.src{color:#8f8879;font-size:12.5px;margin-top:20px}.src a{color:var(--gold)}
+/* 보기 */
+#view{height:100vh;height:100dvh;display:flex;flex-direction:column}
+.top{display:flex;align-items:stretch;background:#0c0a09;border-bottom:1px solid #4a3a26;flex:none}
+.back{padding:0 16px;color:var(--gold);font-weight:700;border-right:1px solid var(--line);white-space:nowrap}.back:hover{color:#fff;background:#ffffff0d}
+.tabs{display:flex;overflow-x:auto;flex:1;scrollbar-width:thin}
+.tb{display:flex;align-items:center;gap:9px;padding:7px 13px;white-space:nowrap;color:#c9c2b2;border-bottom:3px solid transparent;flex:none}.tb img{width:34px;height:34px;border:1px solid #5b4a30}
+.tb:hover{color:#fff;background:#ffffff0d}.tb[aria-pressed=true]{color:#fff;font-weight:700;background:#5c0c0c88;border-color:#ffd15c}.tb[aria-pressed=true] img{border-color:#ffd15c}
+#fr{flex:1;min-height:0}#fr iframe{display:block;width:100%;height:100%;border:0;background:#080707}
+@media(max-width:900px){.cls{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:600px){#home{padding:14px 12px 30px}h1 small{display:block;margin:0}.b{grid-template-columns:60px minmax(0,1fr);gap:12px}.b>img{width:60px;height:60px}.rt{grid-column:1/-1;display:flex;justify-content:space-between}.back{padding:0 11px}.tb{padding:6px 9px}.tb img{width:28px;height:28px}}
+</style></head><body>
+<div id="home"><h1>디아블로 IV 빌드<small>시즌 16 · 직업과 빌드를 고르면 바로 열립니다</small></h1>
+<div class="cls" id="cls" role="group" aria-label="직업 선택"></div><div class="hd"><h2 id="bt"></h2><div class="md" id="md" role="group" aria-label="빌드 종류"></div></div><div class="bl" id="bl"></div><p class="src" id="src"></p></div>
+<div id="view" hidden><div class="top"><button class="back" id="back">◀ 빌드 목록</button><div class="tabs" id="tabs" role="group" aria-label="빌드 선택"></div></div><div id="fr"></div></div>
+<script>
+const R='https://d4guides.gg/assets/img/',C=R+'classes/',SK=n=>R+'skills/loh/'+n+'.webp',IT=n=>R+'items/loh/'+n+'.webp';
+/* 새 직업·빌드는 여기에만 추가하면 됩니다.
+   빌드: id, n 이름, en 공식 영문, ic 기술 아이콘, d 한 줄 설명, r [종합, 고단계, 빠른 파밍] 등급, it [[아이콘, 이름]] 필수 장비. 화면은 <직업 폴더>/<en>/Build.html
+   레벨업 빌드는 아래 LV 에 있습니다. */
+const CLASSES=[
+{id:'paladin',n:'성기사',dir:'Paladin',art:C+'card-paladin.webp',src:'등급은 <a href="https://maxroll.gg/d4/tierlists/endgame-tier-list">Maxroll 시즌 16 티어표</a>(2026-12-29 확인) 기준입니다.',builds:[
+ {id:'shield-charge',n:'방패 돌진',en:'Shield Charge',ic:1795812775,d:'돌진하며 가시로 주위를 쓸어 담음. 튼튼하고 버튼이 적음',r:['S','A','A'],it:[[3988898301,'자카룸의 전령'],[3684888856,'티볼트의 의지'],[4091840161,'회색의 어깨걸이']]},
+ {id:'retribution',n:'응보의 방패',en:'Shield of Retribution',ic:2215843391,d:'요새 안에서 가시 방패를 던짐. 고단계 나락·탑에 가장 강함',r:['A','S','B'],it:[[3988898302,'하얀 비둘기의 호신부'],[2397813549,'그리스월드의 작품'],[1987052673,'서슬판금 (중반)']]},
+ {id:'divine-lance',n:'천상의 기병창',en:'Divine Lance',ic:1730031292,d:'창을 누른 채 움직이면 잔상이 함께 찌름. 고르게 강함',r:['A','A','A'],it:[[1245922637,'빛의 질책'],[76202352,'아카디아']]},
+ {id:'advance',n:'전진',en:'Advance',ic:2688815990,d:'적 무리를 쉬지 않고 뚫고 다님. 빠르지만 누를 버튼이 많음',r:['A','A','A'],it:[[1432825617,'굳건한 영혼의 행진'],[76202352,'아카디아'],[2397813549,'그리스월드의 작품']]},
+ {id:'blessed-hammer',n:'축복받은 망치',en:'Blessed Hammer',ic:1393074912,d:'해머딘. 망치가 주위를 도는 넓은 광역. 쉬운 콘텐츠 파밍용',r:['B','C','S'],it:[[1012726263,'전령의 샛별']]},
+ {id:'zeal',n:'열의',en:'Zeal',ic:44729520,d:'양손 검으로 빠르게 연타. 단일 대상에 강하고 생명력 관리 필요',r:['B','B','A'],it:[[2952066882,'붉은 설교'],[76202352,'아카디아'],[763398731,'운명의 주먹']]},
+ {id:'arbiter',n:'정의의 중재자',en:'Arbiter of Justice',ic:106116957,d:'중재자로 변신해 걸어 다니며 날개로 때림. 파밍이 매우 빠름',r:['C','C','S'],it:[[25610294,'할리퀸 관모 (엔드게임)']]},
+ {id:'auradin',n:'오라딘',en:'Auradin',ic:150479992,d:'신성한 빛 오라가 주위를 계속 태움. 켜 두고 다니는 방식',r:['A','B','S'],it:[[1835017370,'새벽불길'],[2397813549,'그리스월드의 작품'],[3684888856,'티볼트의 의지']]},
+ {id:'clash',n:'격돌',en:'Clash',ic:963405359,d:'방패로 내리치는 기본 기술 하나로 주위의 적을 한꺼번에 쓰러뜨림',r:['B','B','C'],it:[[2820920553,'고통탐식자의 팔목 장갑'],[4091840161,'회색의 어깨걸이'],[2397813522,'베라티엘의 파편']]},
+ {id:'brandish',n:'휘두르기',en:'Brandish',ic:3843339215,d:'검을 휘두를 때마다 빛줄기가 사방으로 퍼져 화면 밖의 적까지 정리',r:['B','C','A'],it:[[2397813551,'간청'],[2820920553,'고통탐식자의 팔목 장갑'],[3684888856,'티볼트의 의지']]},
+ {id:'fist-of-the-heavens',n:'천상의 주먹',en:'Fist of the Heavens',ic:2118277567,d:'피하기를 쓸 때마다 하늘에서 빛이 떨어짐. 달리면서 싸우는 빠른 빌드',r:['B','B','S'],it:[[3988898299,'대성당의 노래'],[2650964165,'은빛 장막'],[3684888856,'티볼트의 의지']]},
+ {id:'wing-strikes',n:'날개 타격',en:'Wing Strikes',ic:106116957,d:'날개를 펼치고 다가가기만 하면 날개가 알아서 적을 때림',r:['C','C','S'],it:[[4044736160,'만용'],[763398731,'운명의 주먹'],[1447566729,'인내하는 신앙']]},
+ {id:'zenith',n:'정점',en:'Zenith',ic:718084695,d:'거대한 빛의 검을 연달아 휘두르며 돌진. 화려하고 빠름',r:['C','D','B'],it:[[3290737662,'루시온의 왕관'],[3988898301,'자카룸의 전령'],[763398731,'운명의 주먹']]}]},
+{id:'barbarian',n:'야만용사',dir:'Barbarian',art:C+'art/barbarian-s15-card.webp',src:'세 칸 등급은 <a href="https://maxroll.gg/d4/tierlists/endgame-tier-list">Maxroll 시즌 16 티어표</a>(2026-12-29 확인) 기준입니다.',builds:[
+ {id:'whirlwind',n:'소용돌이',en:'Whirlwind',ic:3374508764,d:'돌면서 이동하며 무리를 쓸어 담음. 시즌 최고 수준의 파밍 빌드',r:['S','S','S'],it:[[3033665540,'위대한 조리츠의 엄니 투구'],[3436104238,'고르의 파멸적인 손 보호구'],[3684888856,'티볼트의 의지']]},
+ {id:'double-swing',n:'이중 타격',en:'Double Swing',ic:2619464679,d:'무리 한가운데서 양손 무기를 휘두름. 튼튼하고 피해가 높음',r:['A','A','A'],it:[[3619227779,'이중 강타'],[1302303719,'붉은 열광의 반지'],[3684888856,'티볼트의 의지']]},
+ {id:'frenzy',n:'광분',en:'Frenzy',ic:2005714594,d:'도끼를 빠르게 던지는 원거리 야만용사. 단일 대상에 강함',r:['A','A','A'],it:[[3033665540,'위대한 조리츠의 엄니 투구'],[763398731,'운명의 주먹'],[279485684,'산신의 발굽']]},
+ {id:'hammer-of-the-ancients',n:'선조의 망치',en:'Hammer of the Ancients',ic:1247211689,d:'한 방이 큰 망치 내려치기. 같은 적을 때릴수록 강해짐',r:['A','A','A'],it:[[2662964751,'가차없는 마음'],[1302303719,'붉은 열광의 반지'],[763398731,'운명의 주먹']]},
+ {id:'rend',n:'분쇄',en:'Rend',ic:2613017133,d:'도약할 때마다 분쇄가 자동으로 걸림. 출혈이 쌓이면 적이 즉사',r:['A','A','S'],it:[[3468537880,'걸신들린 자의 반지'],[3423790504,'박살난 맹세'],[3840023153,'사슬참화 쇠미늘']]},
+ {id:'ancients-minion',n:'선조 소환',en:'Ancients Minion',ic:3371846932,d:'외칠 때마다 선조가 나타나 대신 싸움. 버튼을 계속 누르는 소환 빌드',r:['A','A','A'],it:[[3825087193,'아리앗의 자세'],[3033665540,'위대한 조리츠의 엄니 투구'],[2397813492,'라말라드니의 역작']]},
+ {id:'flame-charge',n:'화염 돌진',en:'Flame Charge',ic:3012430126,d:'돌진한 자리에 불길을 남겨 적을 녹임. 고단계에 강함',r:['A','S','A'],it:[[3840023153,'사슬참화 쇠미늘'],[3423790504,'박살난 맹세'],[2397813492,'라말라드니의 역작']]},
+ {id:'challenging-shout',n:'도전의 외침',en:'Challenging Shout',ic:342940147,d:'외침으로 적을 불태움. 강철 소용돌이로 외침을 계속 초기화',r:['A','A','A'],it:[[3423790504,'박살난 맹세'],[3033665540,'위대한 조리츠의 엄니 투구'],[2397813492,'라말라드니의 역작']]},
+ {id:'lunging-strike',n:'달려들기',en:'Lunging Strike',ic:3162284554,d:'적에게 순간적으로 달려들며 베는 기본 기술 빌드',r:['A','A','A'],it:[[279485684,'산신의 발굽'],[2397813522,'베라티엘의 파편'],[3684888856,'티볼트의 의지']]},
+ {id:'leapquake',n:'도약 지진',en:'Leapquake',ic:3439158182,d:'뛰어다니기만 해도 지진이 적을 쓸어 담음. 벽과 낭떠러지도 넘어감',r:['A','C','S'],it:[[3840023153,'사슬참화 쇠미늘'],[2397813492,'라말라드니의 역작'],[3033665540,'위대한 조리츠의 엄니 투구']]},
+ {id:'flay',n:'도려내기',en:'Flay',ic:288496840,d:'출혈로 한 적을 녹임. 우두머리와 고단계 나락용',r:['B','A','B'],it:[[2242389054,'하로가스의 분노'],[2397813522,'세 번째 칼날'],[279485684,'산신의 발굽']]},
+ {id:'death-blow',n:'결정타',en:'Death Blow',ic:875227900,d:'결정타를 핵심 기술처럼 연타. 단일 대상 피해가 매우 높음',r:['B','A','B'],it:[[2397813522,'세 번째 칼날'],[2591328078,'과잉 살상'],[3290737662,'루시온의 왕관']]},
+ {id:'upheaval',n:'지각 변동',en:'Upheaval',ic:3659035354,d:'땅을 퍼 올려 파편을 산탄처럼 쏨. 거리로 범위를 조절',r:['B','B','B'],it:[[2591328072,'지옥망치'],[3290737662,'루시온의 왕관'],[3684888856,'티볼트의 의지']]},
+ {id:'mighty-throw',n:'강력한 투척',en:'Mighty Throw',ic:828581405,d:'제압이 실린 무기를 박격포처럼 던짐. 폭발 범위가 넓음',r:['B','B','A'],it:[[2397813522,'세 번째 칼날'],[3576379010,'파괴의 군대의 숙적'],[3290737662,'루시온의 왕관']]}]},
+{id:'druid',n:'드루이드',dir:'Druid',art:C+'card-druid.webp',src:'세 칸 등급은 <a href="https://maxroll.gg/d4/tierlists/endgame-tier-list">Maxroll 시즌 16 티어표</a>(2026-12-29 확인), Maxroll에 없는 빌드는 <a href="https://d4guides.gg/en/builds/druid">D4Guides</a> 등급 하나로 표시합니다.',builds:[
+ {id:'trample',n:'짓밟기',en:'Trample',ic:2340198233,d:'무리에서 무리로 쉬지 않고 도약. 이동과 공격이 하나',r:['S','S','S'],it:[[1932781287,'어둠의 포효'],[2403703949,'사악한 초승달'],[1997530608,'만족을 모르는 분노']]},
+ {id:'companion',n:'동료',en:'Companion',ic:2601282180,d:'늑대 무리와 곰이 대신 싸움. 우두머리와 정예에 강함',r:['A','S','A'],it:[[1932781287,'어둠의 포효'],[1997692273,'폭풍의 동료'],[2303637104,'이페의 섬뜩한 토템']]},
+ {id:'lacerate',n:'찢어발기기',en:'Lacerate',ic:2478771237,d:'무적에 가까운 상태로 화면을 누비며 베어 냄',r:['A','A','S'],it:[[2103676465,'명멸걸음'],[2403703949,'사악한 초승달'],[3684888856,'티볼트의 의지']]},
+ {id:'tornado',n:'회오리바람',en:'Tornado',ic:131594843,d:'늑대인간 회오리가 알아서 적을 찾아감. 넓은 광역',r:['A','A','A'],it:[[1932781287,'어둠의 포효'],[1012726235,'살점 분쇄봉'],[2303637104,'이페의 섬뜩한 토템']]},
+ {id:'shred',n:'칼날 발톱',en:'Shred',ic:4031310682,d:'적에게 달려들어 연타. 빠르고 튼튼한 근접',r:['A','A','A'],it:[[1932781287,'어둠의 포효'],[35197504,'차오르는 철월'],[2303637104,'이페의 섬뜩한 토템']]},
+ {id:'landslide',n:'산사태',en:'Landslide',ic:3840108468,d:'대지 기둥과 지뢰로 한 적에게 큰 피해. 제압 소모형',r:['A','B','S'],it:[[1241072967,'바실리스크'],[3684888856,'티볼트의 의지']]},
+ {id:'pulverize',n:'쳐부수기',en:'Pulverize',ic:543930730,d:'곰으로 변해 땅을 내려침. 느리지만 매우 튼튼함',r:['B','B','B'],it:[[1241072967,'바실리스크'],[3684888856,'티볼트의 의지']]},
+ {id:'rabies',n:'광견병',en:'Rabies',ic:1223369082,d:'독이 적에서 적으로 번짐. 곰인간이라 튼튼함',g:'A',it:[[360960033,'신 살해자 왕관'],[2294078052,'야생심장의 갈망'],[3684888856,'티볼트의 의지']]},
+ {id:'storm-strike',n:'폭풍 강타',en:'Storm Strike',ic:2558791083,d:'폭풍 강타 하나만 누르고 있으면 번개가 적 사이로 튐',r:['A','A','A'],it:[[4037243005,'아이리다의 거침없는 의지'],[2303637104,'이페의 섬뜩한 토템'],[2397813522,'베라티엘의 파편']]},
+ {id:'cataclysm',n:'대격변',en:'Cataclysm',ic:1231569317,d:'궁극기 하나로 화면 전체에 번개를 내림. 나는 뛰어다니기만 하면 됨',r:['A','B','S'],it:[[1241072967,'바실리스크'],[1997530608,'만족을 모르는 분노'],[1932781287,'어둠의 포효']]},
+ {id:'boulder',n:'바위',en:'Boulder',ic:4043178673,d:'곰이 되어 큰 바위를 계속 굴림. 끌려간 적을 석화시켜 폭발',r:['B','B','A'],it:[[2403703915,'고인돌'],[1241072967,'바실리스크'],[3684888856,'티볼트의 의지']]},
+ {id:'lightning-storm',n:'번개 폭풍',en:'Lightning Storm',ic:3300682957,d:'여러 번개를 하나로 합친 큰 벼락을 내림. 광역 정리가 빠름',r:['B','B','B'],it:[[2303637104,'이페의 섬뜩한 토템'],[1932781287,'어둠의 포효'],[3684888856,'티볼트의 의지']]}]},
+{id:'rogue',n:'도적',dir:'Rogue',art:C+'art/rogue-s15-card.webp',src:'세 칸 등급은 <a href="https://maxroll.gg/d4/tierlists/endgame-tier-list">Maxroll 시즌 16 티어표</a>(2026-12-29 확인) 기준입니다.',builds:[
+ {id:'dance-of-knives',n:'칼날의 춤',en:'Dance of Knives',ic:2841920196,d:'달리면서 칼날을 뿌림. 감염이 번져 무리가 연달아 터짐',r:['S','S','S'],it:[[2499146167,'이름 없는 자의 머리쓰개'],[1583765741,'암살자의 걸음'],[2853628615,'에트나의 잃어버린 단검']]},
+ {id:'flurry',n:'연타',en:'Flurry',ic:3328799720,d:'칼을 빠르게 휘두르며 무리를 넘나듦. 독과 암흑 폭발',r:['S','A','S'],it:[[4279695309,'니르미트루크의 죽음가면'],[1583765741,'암살자의 걸음'],[2853628590,'아시아라의 칸자르']]},
+ {id:'rain-of-arrows',n:'화살비',en:'Rain of Arrows',ic:914686433,d:'기력을 가득 모아 한 번에 쏟아붓는 화살비. 우두머리에 강함',r:['A','A','S'],it:[[1992899505,'야수내림 장화'],[2853628615,'에트나의 잃어버린 단검'],[1806057588,'검투사의 승리']]},
+ {id:'barrage',n:'탄막',en:'Barrage',ic:2489669816,d:'화살을 부채꼴로 쏟아 내는 원거리 광역. 고단계는 독 전환',r:['A','S','A'],it:[[3931493633,'바람살'],[2853628615,'에트나의 잃어버린 단검'],[1806057588,'검투사의 승리']]},
+ {id:'death-trap',n:'죽음의 덫',en:'Death Trap',ic:1014847393,d:'궁극기 덫을 연달아 던짐. 큰 폭발로 화면을 정리',r:['A','A','S'],it:[[3945315155,'건달의 가죽옷'],[1708031346,'어둠 속의 눈'],[1992899505,'야수내림 장화']]},
+ {id:'penetrating-shot-poison',n:'꿰뚫는 사격 (독)',en:'Penetrating Shot Poison',ic:3769175811,d:'벽에 튕기는 독 화살. 우두머리와 단단한 정예용',r:['A','A','A'],it:[[3931493632,'수리뿔'],[2853628615,'에트나의 잃어버린 단검'],[763398731,'운명의 주먹']]},
+ {id:'penetrating-shot-cold',n:'꿰뚫는 사격 (냉기)',en:'Penetrating Shot Cold',ic:3769175811,d:'무리를 뚫는 냉기 화살. 통로와 벽에서 특히 강함',r:['A','A','A'],it:[[3931493632,'수리뿔'],[2853628615,'에트나의 잃어버린 단검'],[360960033,'신 살해자 왕관']]},
+ {id:'heartseeker',n:'심장추적자',en:'Heartseeker',ic:2825736727,d:'돌면서 화살을 자동으로 쏘는 원거리 빌드. 조작이 쉽고 약점이 없음',r:['A','A','S'],it:[[2820920553,'고통탐식자의 팔목 장갑'],[1806057588,'검투사의 승리'],[2397813522,'베라티엘의 파편']]},
+ {id:'shadow',n:'암흑 주입',en:'Shadow',ic:353880186,d:'암흑 주입을 쌓아 무리 전체를 연쇄 폭발로 터뜨림. 이동이 매우 빠름',r:['A','B','S'],it:[[1583765741,'암살자의 걸음'],[2853628615,'에트나의 잃어버린 단검'],[1845380358,'가려진 선물']]},
+ {id:'arrow-storms',n:'화살 폭풍',en:'Arrow Storms',ic:4249947077,d:'쏠 때마다 화살 폭풍이 생겨 한 자리를 계속 때림. 우두머리에 강함',r:['A','B','A'],it:[[3931493631,'카시아의 은총'],[1806057588,'검투사의 승리'],[2397813522,'베라티엘의 파편']]},
+ {id:'twisting-blades',n:'회전 칼날',en:'Twisting Blades',ic:983874568,d:'독이 묻은 칼날이 주위를 돌며 적을 녹임. 달리며 싸우는 고전 빌드',r:['A','A','A'],it:[[2853628585,'거장'],[2853628590,'아시아라의 칸자르'],[2853628615,'에트나의 잃어버린 단검']]},
+ {id:'poison-rain-of-arrows',n:'화살비 (독)',en:'Poison Rain of Arrows',ic:914686433,d:'독 화살비를 끝없이 쏟아 넓은 자리를 녹임',r:['A','B','A'],it:[[1992899505,'야수내림 장화'],[2853628615,'에트나의 잃어버린 단검'],[1845380358,'가려진 선물']]},
+ {id:'dash',n:'질주',en:'Dash',ic:1561866532,d:'질주로 적을 지나가기만 하면 독 폭발로 처치. 이동이 곧 공격',r:['A','B','A'],it:[[2499146167,'이름 없는 자의 머리쓰개'],[2853628590,'아시아라의 칸자르'],[2853628615,'에트나의 잃어버린 단검']]},
+ {id:'rapid-fire',n:'연발 사격',en:'Rapid Fire',ic:353880186,d:'감염을 쌓고 돌진으로 한꺼번에 터뜨림',r:['B','B','B'],it:[[1583765741,'암살자의 걸음'],[3081508517,'강철 장미의 주먹'],[2853628615,'에트나의 잃어버린 단검']]},
+ {id:'cold-barrage',n:'탄막 (냉기)',en:'Cold Barrage',ic:2489669816,d:'냉기 화살을 부채꼴로 쏟고 심장추적자를 함께 쏘는 원거리 빌드',r:['B','B','A'],it:[[2853628588,'규탄'],[1806057588,'검투사의 승리'],[3468537875,'건달의 입맞춤']]}]},
+{id:'sorcerer',n:'원소술사',dir:'Sorcerer',art:C+'card-sorcerer.webp',src:'세 칸 등급은 <a href="https://maxroll.gg/d4/tierlists/endgame-tier-list">Maxroll 시즌 16 티어표</a>(2026-12-29 확인), Maxroll에 없는 빌드는 <a href="https://d4guides.gg/en/builds/sorcerer">D4Guides</a> 등급 하나로 표시합니다.',builds:[
+ {id:'ball-lightning',n:'구상 번개',en:'Ball Lightning',ic:1062930714,d:'번개 구슬이 몸 주위를 돎. 달리면서 사냥',r:['S','S','S'],it:[[3864650843,'바다의 의복'],[1160822940,'폭풍뿔의 공격']]},
+ {id:'meteor',n:'운석 낙하',en:'Meteor',ic:343690160,d:'제압을 태워 운석을 여러 개 떨어뜨림. 큰 한 방의 재미',r:['S','S','A'],it:[[2778329159,'별똥별의 관'],[3864650843,'바다의 의복'],[4161198287,'에수의 가보']]},
+ {id:'ring-of-fire',n:'화염벽 (화염 고리)',en:'Ring of Fire',ic:3884463898,d:'발밑에 불 고리를 깔고 그 안에서 싸움. 고단계에 강함',g:'S',it:[[235533145,'화염폭풍의 환영'],[3864650843,'바다의 의복'],[3468537910,'드로그난의 고뇌']]},
+ {id:'blizzard-hailstorm',n:'눈보라 (우박폭풍)',en:'Blizzard Hailstorm',ic:244480294,d:'눈보라 속 얼음 가시가 터짐. 안전한 거리에서 광역',r:['A','B','S'],it:[[3864812508,'얼음심장 브레이스'],[4161198287,'에수의 가보'],[3468537845,'푸른 장미']]},
+ {id:'incinerate',n:'소각',en:'Incinerate',ic:1533841030,d:'불줄기를 계속 뿜어 녹임. 우두머리와 밀집한 무리에 강함',r:['B','B','A'],it:[[2266174600,'화염흉터'],[3468537910,'드로그난의 고뇌'],[4044736160,'만용']]},
+ {id:'flame-spear',n:'번개 창 (불길 창)',en:'Flame Spear',ic:3577333848,d:'사역마·히드라·불꽃 창이 알아서 싸움. 조준이 필요 없음',g:'A',it:[[3864650843,'바다의 의복'],[4161198287,'에수의 가보'],[4044736160,'만용']]},
+ {id:'firewall',n:'화염벽',en:'Firewall',ic:3884463898,d:'불의 고리 안에 서 있으면 모든 화염 기술이 강한 지속 피해를 남김',r:['A','S','A'],it:[[235533145,'화염폭풍의 환영'],[3864650843,'무한의 의복'],[1012726266,'오르시베인']]},
+ {id:'ice-spikes',n:'얼음 가시',en:'Ice Spikes',ic:244480294,d:'눈보라를 던지고 계속 뛰어다니면 얼음 가시가 적을 정리',r:['A','A','S'],it:[[3864650843,'무한의 의복'],[4161198287,'에수의 가보'],[3290737662,'루시온의 왕관']]},
+ {id:'blizzard-static-field',n:'눈보라 (전기장)',en:'Blizzard Static Field',ic:244480294,d:'번개로 바뀐 눈보라. 장비가 적어도 쓸 수 있는 광역',g:'B',it:[[1012726266,'오르시베인'],[3468537847,'전류의 남동석'],[3684888856,'티볼트의 의지']]},
+ {id:'ice-shards',n:'얼음 파편',en:'Ice Shards',ic:462518234,d:'얼음 파편을 기관총처럼 쏟아 냄. 무력화된 적에게는 자동으로 날아감',r:['B','B','A'],it:[[235533145,'살얼음의 우박'],[1012726266,'오르시베인'],[3864650843,'무한의 의복']]},
+ {id:'hydra',n:'히드라',en:'Hydra',ic:3327405852,d:'불 뿜는 히드라 군대를 세워 두고 대신 싸우게 함. 매우 튼튼함',r:['B','B','B'],it:[[3864650843,'무한의 의복'],[1012726266,'오르시베인'],[4161198287,'에수의 가보']]},
+ {id:'frozen-orb',n:'얼음 보주',en:'Frozen Orb',ic:331607739,d:'날아갔다 돌아오는 얼음 보주가 불꽃 폭발을 남김',r:['C','C','B'],it:[[3014663072,'흑마노 영혼'],[3290737662,'루시온의 왕관'],[3864650843,'무한의 의복']]}]},
+{id:'spiritborn',n:'혼령사',dir:'Spiritborn',art:C+'card-spiritborn.webp',src:'세 칸 등급은 <a href="https://maxroll.gg/d4/tierlists/endgame-tier-list">Maxroll 시즌 16 티어표</a>(2026-12-29 확인), Maxroll에 없는 빌드는 <a href="https://d4guides.gg/en/builds/spiritborn">D4Guides</a> 등급 하나로 표시합니다.',builds:[
+ {id:'evade-storm-feathers',n:'폭풍 깃털 피하기',en:'Evade Storm Feathers',ic:1490178539,d:'쉬지 않고 피하며 깃털을 뿌리고 불폭풍을 일으킴',g:'S',it:[[3408472719,'충의의 어깨걸이'],[3911734147,'적황색 갑각']]},
+ {id:'storm-stinger',n:'폭풍 독침 쏘기',en:'Storm Stinger',ic:167629760,d:'번개로 바뀐 독침을 누르고 있기. 우두머리가 녹음',r:['A','A','B'],it:[[518597483,'케펠레케의 막대'],[281022526,'헤샤 에 케순기'],[2139614930,'에베와카의 조화']]},
+ {id:'pestilent-swarm',n:'역병 벌레 무리',en:'Pestilent Swarm',ic:3246348700,d:'몸 주위를 도는 독 벌레가 무리를 녹임',g:'A',it:[[2139614930,'에베와카의 조화'],[561861532,'꿈틀거리는 달의 반지']]},
+ {id:'thrash',n:'후리기',en:'Thrash',ic:1705159566,d:'적에게 돌진하며 때릴 때마다 혼령 폭풍이 퍼져 주위를 휩씀',r:['A','A','A'],it:[[2139614930,'에베와카의 조화'],[518597450,'세파존텍'],[3911734147,'적황색 갑각']]},
+ {id:'rock-splitter',n:'암석 분쇄',en:'Rock Splitter',ic:700372554,d:'기본 기술 하나로 싸우는 단단한 근접. 조작이 쉬움',r:['B','B','C'],it:[[3408472719,'충의의 어깨걸이'],[518597450,'세파존텍']]},
+ {id:'crushing-hand',n:'짓이기는 손',en:'Crushing Hand',ic:3836117954,d:'원기를 한 번에 쏟아붓는 강타로 주위의 모든 적을 때림',r:['B','B','B'],it:[[518597483,'케펠레케의 막대'],[1238901858,'한밤중 태양의 반지'],[2820920553,'고통탐식자의 팔목 장갑']]},
+ {id:'quill-volley',n:'깃털 일제 사격',en:'Quill Volley',ic:543440774,d:'깃털을 쉬지 않고 쏟아 냄. 맞힐 때마다 원기와 생명력이 돌아옴',r:['B','A','C'],it:[[3408472719,'충의의 어깨걸이'],[518597483,'케펠레케의 막대'],[4044736160,'만용']]},
+ {id:'razor-wings',n:'서슬 날개',en:'Razor Wings',ic:200757658,d:'왕복하는 칼날과 혼령 폭풍으로 화면을 덮음',r:['C','B','C'],it:[[3408472719,'충의의 어깨걸이'],[541970418,'대악마의 수호'],[1965007443,'대지 경멸']]}]},
+{id:'warlock',n:'악마술사',dir:'Warlock',art:C+'card-warlock.webp',src:'세 칸 등급은 <a href="https://maxroll.gg/d4/tierlists/endgame-tier-list">Maxroll 시즌 16 티어표</a>(2026-12-29 확인), Maxroll에 없는 빌드는 <a href="https://d4guides.gg/en/builds/warlock">D4Guides</a> 등급 하나로 표시합니다.',builds:[
+ {id:'dread-claws',n:'공포의 발톱',en:'Dread Claws',ic:4019329760,d:'은폐한 채 발톱을 사방으로 터뜨림. 제자리에 서서 싸울수록 강함',r:['A','A','S'],it:[[2853628649,'흑담비의 기도문'],[552726845,'공포의 억지웃음'],[1762440728,'기우는 세계의 발소리']]},
+ {id:'doom',n:'파멸',en:'Doom',ic:2316574748,d:'지나가기만 해도 사술이 퍼지고 파멸이 터짐. 빠르게 이동하며 사냥',r:['A','A','S'],it:[[243620973,'흉악한 고행의 머리쓰개'],[2820920553,'고통탐식자의 팔목 장갑'],[1762440728,'기우는 세계의 발소리']]},
+ {id:'blazing-scream',n:'타오르는 비명',en:'Blazing Scream',ic:3666030594,d:'악마로 변신해 불타는 두개골을 난사. 자기 몸도 타므로 회복 관리 필요',r:['A','A','S'],it:[[2397813552,'비가'],[2228457557,'지옥불 호문쿨루스']]},
+ {id:'succubus',n:'서큐버스',en:'Succubus',ic:1299951619,d:'인장으로 서큐버스를 불러 대신 싸우게 함. 소환수 중심',g:'S',it:[[2882705661,'다산의 문장'],[4051662152,'살점 갑각'],[1762440728,'기우는 세계의 발소리']]},
+ {id:'umbral-chains',n:'어스름 사슬',en:'Umbral Chains',ic:2509896079,d:'사슬로 적을 묶어 두고 한꺼번에 터뜨림. 원거리에서 안정적',g:'S',it:[[1245922661,'두리엘의 회초리'],[2703581493,'극치의 손 (엔드게임까지)']]},
+ {id:'rampage',n:'광란',en:'Rampage',ic:287013279,d:'거대한 악마 하나를 키워 데리고 다님. 정예와 우두머리에 강함',g:'A',it:[[2882705665,'소름 끼치는 맹약'],[2228457557,'지옥불 호문쿨루스'],[1762440728,'기우는 세계의 발소리']]},
+ {id:'apocalypse',n:'종말',en:'Apocalypse',ic:867310805,d:'인장 안에서 처치를 모아 궁극기 한 방으로 폭발. 고단계용',r:['B','A','B'],it:[[2591328111,'셋의 홀'],[3012687365,'세계파괴자의 손'],[4051662152,'살점 갑각']]},
+ {id:'lunatic',n:'미치광이',en:'Lunatic',ic:1455626004,d:'미치광이로 변신하고 몰락자를 던져 폭발시킴. 빠른 사냥용',r:['B','B','A'],it:[[2430325015,'광기의 우리'],[2820920553,'고통탐식자의 팔목 장갑'],[1644840244,'혐오의 만가 (엔드게임)']]},
+ {id:'minion',n:'소환수',en:'Minion',ic:1455626004,d:'하급 악마를 끝없이 불러내고 한꺼번에 터뜨림. 정신없이 빠른 소환 빌드',r:['B','B','B'],it:[[1509866309,'아이그롬의 분열'],[1160822940,'바알의 눈'],[3290737662,'루시온의 왕관']]},
+ {id:'hell-fracture',n:'지옥 균열',en:'Hell Fracture',ic:779246405,d:'먼 곳에 지옥의 균열을 열어 계속 터뜨림. 화면 끝에서 싸우는 원거리 빌드. 공략은 시즌 15 기준',r:['C','C','B'],it:[[1817871735,'밤의 공포'],[1817871736,'피의 돌'],[1012726264,'타타메트의 척추']]}]},
+{id:'necromancer',n:'강령술사',dir:'Necromancer',art:C+'card-necromancer.webp',src:'세 칸 등급은 <a href="https://maxroll.gg/d4/tierlists/endgame-tier-list">Maxroll 시즌 16 티어표</a>(2026-12-29 확인), Maxroll에 없는 빌드는 <a href="https://d4guides.gg/en/builds/necromancer">D4Guides</a> 등급 하나로 표시합니다.',builds:[
+ {id:'bone-spirit',n:'뼈 영혼',en:'Bone Spirit',ic:1533617475,d:'정수를 가득 채워 한 번에 쏟아붓는 폭발. 하수인 없이 무리 한가운데서 싸움',r:['A','S','S'],it:[[788948417,'원한 서린 힘줄'],[1943118925,'무덤방랑자의 손'],[3988898267,'각성의 벽']]},
+ {id:'golem',n:'골렘',en:'Golem',ic:3926955448,d:'거대한 무쇠 골렘 하나가 대신 싸움. 우두머리에 특히 강함',r:['A','A','B'],it:[[1012726267,'레오릭 왕의 철퇴'],[3788459071,'지하왕관'],[3988898267,'각성의 벽']]},
+ {id:'minion',n:'하수인',en:'Minion',ic:886052643,d:'해골 마법학자 군단이 알아서 사냥. 버튼을 거의 안 누르고 안전함',r:['A','B','A'],it:[[3788459071,'지하왕관'],[1763195273,'나즈의 손'],[969033734,'핏빛 달의 무릎바지']]},
+ {id:'corpse-explosion',n:'시체 폭발',en:'Corpse Explosion',ic:1772917457,d:'시체에서 나온 해골이 적을 쫓아가 폭발. 조준이 거의 필요 없음',r:['B','A','B'],it:[[4220109075,'아래에서 들려오는 울부짖음'],[3788459071,'지하왕관'],[3988898267,'각성의 벽']]},
+ {id:'blood-wave',n:'피의 파도',en:'Blood Wave',ic:2180708071,d:'적을 끌어모아 궁극기를 연달아 터뜨림. 빠른 파밍용',r:['B','B','A'],it:[[2785721379,'케시메의 유산'],[4198385514,'영벌의 후예 (엔드게임)']]},
+ {id:'army-of-the-dead',n:'망자의 군대',en:'Army of the Dead',ic:2893859777,d:'시체로 영혼을 모았다가 궁극기 한 방에 방출. 정예와 우두머리용',r:['C','B','B'],it:[[2952066857,'지르의 칼날, 생귀보르'],[3788459071,'지하왕관'],[969033734,'핏빛 달의 무릎바지']]},
+ {id:'blight',n:'마름병',en:'Blight',ic:1046242558,d:'바닥에 부패를 깔아 지속 피해로 녹임. 극대화가 필요 없음',g:'B',it:[[2403703945,'칠흑쐐기'],[3988898264,'어스름 결계'],[3684888856,'티볼트의 의지']]},
+ {id:'sever',n:'절단',en:'Sever',ic:313951465,d:'거대한 낫을 휘둘러 적을 베고 시체를 터뜨림. 화려한 근접 어둠 빌드',r:['C','C','A'],it:[[2853628622,'죽음십자'],[3860261771,'교수형 집행인의 손'],[3988898267,'각성의 벽']]},
+ {id:'blood-surge',n:'피의 쇄도',en:'Blood Surge',ic:179453850,d:'무리 속으로 들어가 피의 파동을 몇 번 터뜨리면 끝. 처음 하기 쉬움',r:['C','D','A'],it:[[4180564399,'크루올의 포옹'],[2403703921,'붉은 축복'],[2853628622,'죽음십자']]},
+ {id:'blood-lance',n:'피의 창',en:'Blood Lance',ic:2277222871,d:'박힌 창이 적 사이로 튕기며 피해를 퍼뜨리는 원거리 빌드',r:['D','D','B'],it:[[3026393891,'절단자의 판금 갑옷'],[2403703921,'붉은 축복'],[3988898267,'각성의 벽']]}]}];
+/* 레벨업 빌드 (auto/lvcards.py 가 다시 씀): lv 레벨업 등급, sk [[아이콘, 이름]] 기술 막대 */
+const LV={
+barbarian:[
+ {id:'lv-frenzy',n:'광분',en:'Leveling/Frenzy',ic:2005714594,d:'14레벨부터 광분이 투척으로 바뀌어 멀리서 무리를 꿰뚫는 빌드. 첫 13레벨은 조금 답답함',lv:'S',sk:[[2005714594,'광분'],[3371846932,'집결의 함성'],[3162284554,'달려들기'],[3502666833,'철갑 피부'],[122135420,'전장의 함성'],[2339910827,'선조의 귀환']]},
+ {id:'lv-whirlwind',n:'소용돌이',en:'Leveling/Whirlwind',ic:3374508764,d:'15레벨부터 소용돌이가 회오리바람을 만들어, 돌면서 지나가면 무리가 정리되는 빌드. 초반에는 분노가 모자람',lv:'A',sk:[[3162284554,'달려들기'],[3374508764,'소용돌이'],[3066605190,'발 구르기'],[342940147,'도전의 외침'],[122135420,'전장의 함성'],[2339910827,'선조의 귀환']]},
+ {id:'lv-double-swing',n:'이중 타격',en:'Leveling/Double Swing',ic:2619464679,d:'돌개바람이 통로를 따라 튕기며 무리를 베는 근접 빌드. 위상을 얻을수록 강해짐',lv:'A',sk:[[2005714594,'광분'],[2619464679,'이중 타격'],[3162284554,'달려들기'],[4239023902,'강철 손아귀'],[3502666833,'철갑 피부'],[3371846932,'집결의 함성']]},
+ {id:'lv-hammer-of-the-ancients',n:'선조의 망치',en:'Leveling/Hammer of the Ancients',ic:1247211689,d:'큰 망치로 내려찍는 근접 빌드. 양손 둔기가 꼭 필요하고 힘이 붙기까지 시간이 걸림',lv:'C',sk:[[3273897890,'후려치기'],[1247211689,'선조의 망치'],[3162284554,'달려들기'],[3439158182,'도약'],[3502666833,'철갑 피부'],[3371846932,'집결의 함성']]},
+ {id:'lv-rend',n:'분쇄',en:'Leveling/Rend',ic:2613017133,d:'도려내기로 취약하게 만들고 분쇄로 베는 출혈 빌드. 분쇄가 불의 물결을 날리면서부터 무리 정리가 쉬워짐',lv:'C',sk:[[288496840,'도려내기'],[2613017133,'분쇄'],[3162284554,'달려들기'],[3439158182,'도약'],[3371846932,'집결의 함성'],[261928592,'강철 소용돌이']]}],
+druid:[
+ {id:'lv-lightning-storm',n:'번개 폭풍',en:'Leveling/Lightning Storm',ic:3300682957,d:'32레벨부터 번개 폭풍을 켜 둔 채 발톱으로 뛰어다니는 빌드. 정예와 우두머리는 광견병이 녹임',lv:'A',sk:[[238256983,'발톱'],[3300682957,'번개 폭풍'],[1231569317,'대격변'],[2872752988,'맹독 덩굴'],[537890702,'피의 울부짖음'],[1223369082,'광견병']]},
+ {id:'lv-companion',n:'동료',en:'Leveling/Companion',ic:2601282180,d:'늑대 무리와 큰까마귀를 부리는 빌드. 동료 기술을 자주 쓸수록 다시 쓸 수 있게 되는 일이 많아짐',lv:'A',sk:[[1687599785,'바람 칼날'],[1223369082,'광견병'],[2601282180,'늑대 무리'],[1137056403,'큰까마귀'],[2872752988,'맹독 덩굴'],[1231569317,'대격변']]},
+ {id:'lv-shred',n:'칼날 발톱',en:'Leveling/Shred',ic:4031310682,d:'칼날 발톱으로 적에게 연달아 뛰어드는 빠른 근접 빌드. 초반 피해는 약한 편',lv:'B',sk:[[1687599785,'바람 칼날'],[4031310682,'칼날 발톱'],[2340198233,'짓밟기'],[1182567971,'대지 방벽'],[1223369082,'광견병'],[1231569317,'대격변']]},
+ {id:'lv-pulverize',n:'쳐부수기',en:'Leveling/Pulverize',ic:543930730,d:'곰으로 변해 주위를 내려치는 튼튼한 근접 빌드. 우두머리는 광견병으로 보완',lv:'B',sk:[[543930730,'쳐부수기'],[238256983,'발톱'],[1231569317,'대격변'],[2872752988,'맹독 덩굴'],[1223369082,'광견병'],[1182567971,'대지 방벽']]}],
+rogue:[
+ {id:'lv-dance-of-knives',n:'칼날의 춤',en:'Leveling/Dance of Knives',ic:2841920196,d:'돌면서 칼날을 뿌려 화면 전체를 독으로 덮는 빠른 빌드. 초반에는 기력이 모자람',lv:'S',sk:[[446244646,'그림자 걸음'],[1561866532,'질주'],[1493282523,'복제된 그림자'],[2841920196,'칼날의 춤'],[3340286619,'어둠의 장막'],[7199608,'독 주입']]},
+ {id:'lv-barrage',n:'탄막',en:'Leveling/Barrage',ic:2489669816,d:'화면을 화살로 덮는 쉬운 원거리 빌드. 단일 적에게는 약해서 독 주입으로 보완',lv:'S',sk:[[2825736727,'심장추적자'],[2489669816,'탄막'],[1561866532,'질주'],[3340286619,'어둠의 장막'],[1565262918,'암흑 주입'],[7199608,'독 주입']]},
+ {id:'lv-twisting-blades',n:'회전 칼날',en:'Leveling/Twisting Blades',ic:983874568,d:'찌른 칼날이 나에게 돌아오며 길에 있는 적을 베는 빌드. 자리를 옮겨 가며 싸워야 해서 손이 바쁨',lv:'A',sk:[[166406234,'칼날 차원 이동'],[983874568,'회전 칼날'],[1561866532,'질주'],[446244646,'그림자 걸음'],[1565262918,'암흑 주입'],[7199608,'독 주입']]},
+ {id:'lv-heartseeker',n:'심장추적자',en:'Leveling/Heartseeker',ic:2825736727,d:'칼날의 춤으로 움직이며 사이사이 심장추적자를 쏘는 빌드. 무리와 단일 적 모두 강함',lv:'A',sk:[[2825736727,'심장추적자'],[2841920196,'칼날의 춤'],[1561866532,'질주'],[1493282523,'복제된 그림자'],[3340286619,'어둠의 장막'],[1565262918,'암흑 주입']]},
+ {id:'lv-penetrating-shot',n:'꿰뚫는 사격',en:'Leveling/Penetrating Shot',ic:3769175811,d:'한 줄로 선 적을 꿰뚫는 강한 한 방 빌드. 적이 겹쳐 보이는 자리를 잡는 것이 핵심',lv:'A',sk:[[4249947077,'강력한 화살'],[3769175811,'꿰뚫는 사격'],[1561866532,'질주'],[446244646,'그림자 걸음'],[1565262918,'암흑 주입'],[7199608,'독 주입']]},
+ {id:'lv-flurry',n:'연타',en:'Leveling/Flurry',ic:3328799720,d:'연타가 적에게 저절로 날아가 붙는 쉬운 근접 빌드. 끝까지 자연스럽게 이어짐',lv:'A',sk:[[2590867783,'원기의 일격'],[3328799720,'연타'],[446244646,'그림자 걸음'],[1561866532,'질주'],[1565262918,'암흑 주입'],[7199608,'독 주입']]},
+ {id:'lv-rapid-fire',n:'연발 사격',en:'Leveling/Rapid Fire',ic:353880186,d:'앞으로 화살을 쏟아붓는 원거리 빌드. 단일 적에 강하고 무리 정리는 보통. 원본이 시즌 15 공략임',lv:'B',sk:[[353880186,'연발 사격'],[2825736727,'심장추적자'],[1561866532,'질주'],[7199608,'독 주입'],[3340286619,'어둠의 장막'],[1565262918,'암흑 주입']]}],
+sorcerer:[
+ {id:'lv-blizzard',n:'눈보라',en:'Leveling/Blizzard',ic:244480294,d:'13레벨에 눈보라를 배워 거기에만 투자하는 쉬운 빌드. 필요한 위상이나 고유 아이템이 없음',lv:'S',sk:[[1742578310,'서릿발'],[244480294,'눈보라'],[3327405852,'히드라'],[2734934320,'순간이동'],[3609169654,'얼음 갑옷'],[458680120,'불안정한 전류']]},
+ {id:'lv-incinerate',n:'소각',en:'Leveling/Incinerate',ic:1533841030,d:'불길을 계속 뿜는 빌드. 강도가 최대로 쌓이면 잠깐 멈춰도 피해가 유지됨',lv:'A',sk:[[3081623323,'화염탄'],[1533841030,'소각'],[2734934320,'순간이동'],[3609169654,'얼음 갑옷'],[3327405852,'히드라'],[3884463898,'화염벽']]},
+ {id:'lv-firewall',n:'화염벽',en:'Leveling/Firewall',ic:3884463898,d:'23레벨부터 화염 고리 안에 서서 적을 태우는 빌드. 36레벨쯤 완성되어 초반은 느림',lv:'A',sk:[[1281178120,'벼락불'],[4022282752,'얼음 칼날'],[2473427407,'지옥불'],[2734934320,'순간이동'],[3609169654,'얼음 갑옷'],[3884463898,'화염벽']]},
+ {id:'lv-ice-spikes',n:'얼음 가시',en:'Leveling/Ice Spikes',ic:244480294,d:'23레벨에 눈보라가 우박폭풍으로 바뀌어 얼음 가시가 줄줄이 터지는 빌드',lv:'B',sk:[[3081623323,'화염탄'],[244480294,'눈보라'],[2734934320,'순간이동'],[3609169654,'얼음 갑옷'],[3327405852,'히드라'],[2473427407,'지옥불']]}],
+spiritborn:[
+ {id:'lv-stinger',n:'독침 쏘기',en:'Leveling/Stinger',ic:167629760,d:'메마름의 주먹으로 독을 퍼뜨리고 독침으로 한꺼번에 터뜨리는 빌드. 계속 치유되어 잘 죽지 않음',lv:'S',sk:[[3076893419,'메마름의 주먹'],[167629760,'독침 쏘기'],[2208112296,'철갑 가죽'],[3806632672,'독성 피부'],[2002360620,'유린자'],[1872179382,'탐식자']]},
+ {id:'lv-rock-splitter-thorns',n:'암석 분쇄 (가시)',en:'Leveling/Rock Splitter Thorns',ic:700372554,d:'기본 기술만으로 가시 피해를 주는 빌드. 15레벨에 고릴라 혼령이 열리면서 힘을 내고, 그 전에는 독침 쏘기로 사냥',lv:'S',sk:[[700372554,'암석 분쇄'],[4280925177,'비상'],[199411772,'참화'],[3806632672,'독성 피부'],[4164801007,'수호자'],[2208112296,'철갑 가죽']]},
+ {id:'lv-crushing-hand',n:'짓이기는 손',en:'Leveling/Crushing Hand',ic:3836117954,d:'적을 모아 주먹으로 찍어 누르는 근접 빌드. 치유와 보호막이 많지만 버튼을 많이 누름',lv:'B',sk:[[3076893419,'메마름의 주먹'],[3836117954,'짓이기는 손'],[2208112296,'철갑 가죽'],[3806632672,'독성 피부'],[2002360620,'유린자'],[746396387,'추적자']]}],
+paladin:[
+ {id:'lv-shield-of-retribution',n:'응보의 방패',en:'Leveling/Shield of Retribution',ic:2215843391,d:'32레벨부터 느리게 나는 방패가 가시 피해를 퍼뜨리는 빌드. 무기 공격력이 필요 없어 장비 부담이 적음',lv:'S',sk:[[1556277706,'저항 오라'],[1455257110,'광신 오라'],[963405359,'격돌'],[150479992,'신성한 빛 오라'],[3686443240,'집결'],[2215843391,'축복받은 방패']]},
+ {id:'lv-blessed-hammer',n:'축복받은 망치',en:'Leveling/Blessed Hammer',ic:1393074912,d:'망치가 내 주위를 돌며 따라다니는 해머딘. 유성과 규탄으로 중재자 모습을 유지',lv:'A',sk:[[2688815990,'전진'],[1393074912,'축복받은 망치'],[1455257110,'광신 오라'],[1556277706,'저항 오라'],[441292488,'규탄'],[4286085851,'유성']]},
+ {id:'lv-divine-lance',n:'천상의 기병창',en:'Leveling/Divine Lance',ic:1730031292,d:'짧게 돌진하며 연달아 찌르는 근접 빌드. 신념을 가득 채운 뒤 몰아 쓰는 것이 요령',lv:'B',sk:[[2688815990,'전진'],[1730031292,'천상의 기병창'],[1455257110,'광신 오라'],[1556277706,'저항 오라'],[3686443240,'집결'],[2728887595,'신성화']]},
+ {id:'lv-zeal',n:'열의',en:'Leveling/Zeal',ic:44729520,d:'적을 쫓아가며 쉬지 않고 베는 쉬운 근접 빌드. 신념을 가득 채운 뒤 몰아 쓰는 것이 요령',lv:'B',sk:[[2688815990,'전진'],[44729520,'열의'],[1455257110,'광신 오라'],[1556277706,'저항 오라'],[3686443240,'집결'],[2728887595,'신성화']]}],
+warlock:[
+ {id:'lv-blazing-scream',n:'타오르는 비명',en:'Leveling/Blazing Scream',ic:3666030594,d:'불타는 악마 머리가 벽에 튕기며 적을 태우는 빌드. 13레벨부터는 머리가 내 주위를 돌며 저절로 공격',lv:'S',sk:[[3741774242,'불경한 파수꾼'],[1931143625,'혼돈의 인장'],[1266951540,'공포의 무리'],[1455626004,'몰락자 지배'],[3666030594,'타오르는 비명']]},
+ {id:'lv-apocalypse',n:'종말',en:'Leveling/Apocalypse',ic:867310805,d:'32레벨부터 어스름 사슬로 중첩을 쌓아 종말을 거듭 터뜨리는 빌드. 그 전까지는 몰락자로 사냥',lv:'B',sk:[[2316574748,'파멸'],[2509896079,'어스름 사슬'],[1931143625,'혼돈의 인장'],[3294528623,'황천 걸음'],[867310805,'종말']]},
+ {id:'lv-minion',n:'하수인',en:'Leveling/Minion',ic:19873807,d:'작은 악마를 떼로 불러 적에게 던지고 제물로 바치는 빌드. 누르는 대로 악마가 늘어남',lv:'B',sk:[[287013279,'광란'],[3294528623,'황천 걸음'],[1299951619,'소환의 인장'],[1455626004,'몰락자 지배'],[19873807,'폭격']]},
+ {id:'lv-lunatic',n:'미치광이',en:'Leveling/Lunatic',ic:1455626004,d:'미치광이들이 달려가 스스로 터지는 빌드. 14레벨에 거대한 미치광이가 나오면서 크게 강해짐',lv:'B',sk:[[1455626004,'몰락자 지배'],[1299951619,'소환의 인장'],[295606993,'고문당한 타락자'],[287013279,'광란'],[687489707,'아바돈의 마귀']]},
+ {id:'lv-dread-claws',n:'공포의 발톱',en:'Leveling/Dread Claws',ic:4019329760,d:'적에게 붙어 발톱으로 주위를 찢는 빌드. 소모량이 커서 진노 관리가 중요하고, 난이도는 어려움 정도가 알맞음',lv:'B',sk:[[287013279,'광란'],[3294528623,'황천 걸음'],[1266951540,'공포의 무리'],[1455626004,'몰락자 지배'],[4019329760,'공포의 발톱']]}],
+necromancer:[
+ {id:'lv-minion',n:'하수인',en:'Leveling/Minion',ic:886052643,d:'해골과 골렘이 대신 싸워 주는 편한 빌드. 3레벨부터 해골 마법학자를 부름',lv:'S',sk:[[547330735,'해골 전사'],[886052643,'해골 마법학자'],[1236595861,'시체 촉수'],[3926955448,'골렘'],[266226442,'가시 박힌 철관'],[2893859777,'망자의 군대']]},
+ {id:'lv-blood-surge',n:'피의 쇄도',en:'Leveling/Blood Surge',ic:179453850,d:'나와 하수인이 함께 피의 파동을 터뜨리는 빌드. 무리에는 강하고 단일 적에는 약함',lv:'A',sk:[[266226442,'가시 박힌 철관'],[313951465,'절단'],[179453850,'피의 쇄도'],[1878371654,'과다출혈'],[547330735,'해골 전사'],[886052643,'해골 마법학자']]},
+ {id:'lv-sever',n:'절단',en:'Leveling/Sever',ic:313951465,d:'큰 낫을 든 망령을 날려 길에 있는 적을 베는 빌드. 하수인이 많을수록 강해짐',lv:'A',sk:[[3926955448,'골렘'],[886052643,'해골 마법학자'],[266226442,'가시 박힌 철관'],[547330735,'해골 전사'],[2598031404,'수확'],[313951465,'절단']]}]};
+/* LV 끝 */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let last='';try{last=localStorage.d4last||''}catch(e){}
+let open='';
+const rate=b=>b.lv?`<span>레벨업<i class="${b.lv}">${b.lv}</i></span>`:b.r?['종합','고단계','빠른 파밍'].map((t,i)=>`<span>${t}<i class="${b.r[i]}">${b.r[i]}</i></span>`).join(''):`<span>D4Guides<i class="${b.g}">${b.g}</i></span>`;
+const ls=(c,m)=>m?LV[c.id]:c.builds;
+function home(c,m){
+ $('#cls').innerHTML=CLASSES.map(k=>`<button class="cl" data-c="${k.id}" ${k.builds?'':'disabled'} aria-pressed="${k===c}" style="background-image:url(${k.art})"><span>${k.n}<em>${k.builds?'엔드게임 '+k.builds.length+'<br>레벨업 '+LV[k.id].length:'준비 중'}</em></span></button>`).join('');
+ $('#bt').textContent=c.n+(m?' 레벨업 빌드':' 빌드');$('#md').innerHTML=[['엔드게임',c.id,!m],['레벨업 1–70',c.id+'/lv',m]].map(x=>`<button data-h="${x[1]}" aria-pressed="${!!x[2]}">${x[0]}</button>`).join('');$$('#md button').forEach(e=>e.onclick=()=>location.hash=e.dataset.h);
+ $('#src').innerHTML=m?'레벨업 등급은 <a href="https://maxroll.gg/d4/tierlists/leveling-tier-list">Maxroll 시즌 16 레벨업 티어표</a> 기준입니다. 카드의 아이콘은 기술 막대에 올리는 기술입니다. Diablo IV © Blizzard Entertainment.':c.src+' 카드에 있는 아이템은 빌드가 돌아가는 데 필요한 핵심 장비입니다. Diablo IV © Blizzard Entertainment.';
+ $('#bl').innerHTML=ls(c,m).map(b=>`<button class="b" data-b="${b.id}"><img alt="" src="${SK(b.ic)}"><span><b>${b.n}</b><span class="en">${b.en.replace('Leveling/','')}</span>${last===c.id+'/'+b.id?' <span class="last">최근에 봄</span>':''}<span class="d" style="display:block">${b.d}</span>${b.sk?`<span class="it sk">${b.sk.map(i=>`<img alt="${i[1]}" title="${i[1]}" src="${SK(i[0])}">`).join('')}</span>`:`<span class="it">${b.it.map(i=>`<img alt="${i[1]}" title="${i[1]}" src="${IT(i[0])}">`).join('')}</span>`}</span><span class="rt">${rate(b)}</span></button>`).join('');
+ $$('.cl:not(:disabled)').forEach(e=>e.onclick=()=>location.hash=e.dataset.c);$$('.b').forEach(e=>e.onclick=()=>location.hash=c.id+'/'+e.dataset.b)}
+function view(c,b){
+ const k=c.id+'/'+b.id;last=k;try{localStorage.d4last=k}catch(e){}
+ $('#tabs').innerHTML=ls(c,b.lv).map(x=>`<button class="tb" data-b="${x.id}" aria-pressed="${x===b}"><img alt="" src="${SK(x.ic)}">${x.n}</button>`).join('');
+ $$('.tb').forEach(e=>e.onclick=()=>location.hash=c.id+'/'+e.dataset.b);$('.tb[aria-pressed=true]').scrollIntoView({inline:'center',block:'nearest'});
+ $('#back').onclick=()=>location.hash=c.id+(b.lv?'/lv':'');
+ if(open!==k){open=k;const f=document.createElement('iframe');f.title=c.n+' '+b.n+(b.lv?' 레벨업':'')+' 빌드';f.src=encodeURI(c.dir+'/'+b.en+'/Build.html');$('#fr').replaceChildren(f)}}
+function route(){const[a,x]=decodeURIComponent(location.hash.slice(1)).split('/'),c=CLASSES.find(k=>k.id===a&&k.builds)||CLASSES.find(k=>k.builds),b=c.builds.concat(LV[c.id]).find(k=>k.id===x);
+ $('#home').hidden=!!b;$('#view').hidden=!b;document.title=(b?(b.lv?'레벨업 ':'')+b.n+' '+c.n:'디아블로 IV 빌드')+' – 시즌 16';
+ if(b)view(c,b);else{open='';$('#fr').replaceChildren();home(c,x==='lv')}}
+addEventListener('hashchange',route);route();
+</script></body></html>
